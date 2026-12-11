@@ -52,4 +52,4 @@ _For teams: replace this line with each member's name and what they did. If you 
 
 ## Rebuild the city median page
 
-Run `python3 scripts/build_city_prices.py` from the repository root using Python's standard library. It reads the original CSV and rewrites `index.html` with city/state medians for sales of at least $10,000, rounded to whole dollars. Commit both the script and generated page. The committed page works directly on GitHub Pages without a build step or JavaScript.
+Run `python3 scripts/build_city_prices.py` from the repository root using Python's standard library. It reads the original CSV and rewrites `index.html` with exact Q1 city/state medians for sales from $10,000 through $5,000,000 inclusive. Commit both the script and generated page. The committed page works directly on GitHub Pages without a build step or JavaScript.

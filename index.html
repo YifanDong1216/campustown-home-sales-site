@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Median home sale price by city</title>
+  <title>College-town home sales by city</title>
   <link rel="icon" href="data:,">
   <style>
     :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172e3c; background: #f4f7f8; }
@@ -29,6 +29,31 @@
     }
     a { color: #185e70; }
     footer { margin-top: 2rem; font-size: .875rem; color: #435a66; }
+    section { margin-top: 3rem; border-top: 2px solid #b6cace; }
+    section h2 { margin-top: 0; line-height: 1.25; }
+    summary { color: #185e70; cursor: pointer; }
+    .pairs, .slope { background: white; padding: .6rem; font-variant-numeric: tabular-nums; }
+    .pairs li { display: grid; grid-template-columns: 4em 1fr 12ch; align-items: center; gap: .15rem .6rem; padding: .7rem; border-bottom: 1px solid #d8e1e5; }
+    .pairs strong { grid-column: span 2; }
+    .pairs b, .pairs span:nth-of-type(3n) { text-align: right; }
+    .winner { background: #def3e9; }
+    .track { background: #edf2f4; }
+    .track i { display: block; height: .65rem; background: #285b77; }
+    .track .median { background: #00816f; }
+    .slope { display: grid; grid-template-columns: 38% 24% 38%; align-items: center; }
+    .slope > :nth-child(3n+1) { text-align: right; }
+    .slope > div div { display: flex; align-items: center; gap: .4rem; height: 3em; line-height: 1.15; overflow-wrap: anywhere; }
+    .slope > div:first-of-type div { justify-content: flex-end; }
+    .slope b { min-width: 2ch; margin: 0 .3em; }
+    .slope svg { width: 100%; stroke: #b6cace; stroke-width: 2; }
+    .up, .down { font-weight: bold; stroke: currentColor; stroke-width: 3; }
+    .up { color: #00735a; }
+    .down { color: #aa4219; }
+    @media (max-width: 40rem) {
+      .pairs, .slope { font-size: .8rem; padding: .2rem; }
+      .pairs li { padding: .5rem .2rem; }
+      .slope { grid-template-columns: 42% 16% 42%; }
+    }
   </style>
 </head>
 <body>
@@ -36,7 +61,7 @@
     <p class="eyebrow">College-town home sales · Q1</p>
     <h1>Which city had the highest median sale price?</h1>
     <p><strong>Davis, CA had the highest median sale price at $889,000.</strong></p>
-    <p>Q1 includes 35,371 sales across 18 cities and towns, priced from $10,000 to $5,000,000 inclusive. Visitor filters do not affect these results.</p>
+    <p>Q1 includes 35,371 sales across 18 cities and towns, priced from $10,000 to $5,000,000 inclusive. Visitor filters do not affect Q1–Q3.</p>
     <table>
       <caption>Median sale price by city (USD)</caption>
       <thead><tr><th scope="col">City, state</th><th scope="col">Median price</th><th scope="col">Sales</th></tr></thead>
@@ -61,9 +86,128 @@
           <tr><th scope="row">Urbana, IL</th><td><span class="bar" aria-hidden="true" style="width:25.8605%"></span>$229,900</td><td>1,131</td></tr>
       </tbody>
     </table>
-    <h2>How these prices are calculated</h2>
+    <h2>How Q1 medians are calculated</h2>
     <p>The source includes implausible prices. We excluded 71 sales outside the stated range.</p>
     <p>Each city and state is calculated separately. The median is the middle sale price when prices are sorted; for an even number of sales, it is the average of the two middle prices. Every qualifying sale row is kept, including repeated street addresses that may represent separate units or sales. No filters are applied to dates or property type.</p>
+
+    <section id="q2">
+      <p class="eyebrow">Q2</p>
+      <h2>Where is the mean furthest above the median?</h2>
+
+      <p><strong>Athens, GA had the largest gap. Its mean was $491,376.90, 32.804566% above its median of $370,000.</strong></p>
+      <p>The largest reported sale of $81,510,000 pulled the mean upward.
+      Removing just that row would bring the mean to $462,575.39 and the median to $370,000.</p>
+      <details><summary>Exact calculation for Athens, GA</summary>
+        <p>Mean = $1,382,734,585 ÷ 2,814 sales. Gap = 1,846,241 ÷ 56,280 percent.</p>
+      </details>
+      <p>All 35,442 sales are included. The gap is (mean − median) ÷ median × 100.
+      Prices are shown to the cent when needed. All bars start at zero and share one dollar scale.</p>
+      <ol class="pairs">
+        <li class="winner">
+          <strong>Athens, GA</strong><b>+32.80%</b>
+          <span>Mean</span><span class="track"><i style="width:50.29981%"></i></span><span>$491,376.90</span>
+          <span>Median</span><span class="track"><i class="median" style="width:37.87506%"></i></span><span>$370,000</span>
+        </li>
+        <li>
+          <strong>Charlottesville, VA</strong><b>+29.29%</b>
+          <span>Mean</span><span class="track"><i style="width:81.39672%"></i></span><span>$795,161.45</span>
+          <span>Median</span><span class="track"><i class="median" style="width:62.95449%"></i></span><span>$615,000</span>
+        </li>
+        <li>
+          <strong>Middleton, WI</strong><b>+16.09%</b>
+          <span>Mean</span><span class="track"><i style="width:72.60704%"></i></span><span>$709,295.40</span>
+          <span>Median</span><span class="track"><i class="median" style="width:62.54503%"></i></span><span>$611,000</span>
+        </li>
+        <li>
+          <strong>Champaign, IL</strong><b>+15.53%</b>
+          <span>Mean</span><span class="track"><i style="width:28.38333%"></i></span><span>$277,275.70</span>
+          <span>Median</span><span class="track"><i class="median" style="width:24.56761%"></i></span><span>$240,000</span>
+        </li>
+        <li>
+          <strong>Gainesville, FL</strong><b>+15.25%</b>
+          <span>Mean</span><span class="track"><i style="width:41.28986%"></i></span><span>$403,359.09</span>
+          <span>Median</span><span class="track"><i class="median" style="width:35.82776%"></i></span><span>$350,000</span>
+        </li>
+        <li>
+          <strong>Ann Arbor, MI</strong><b>+15.06%</b>
+          <span>Mean</span><span class="track"><i style="width:67.25300%"></i></span><span>$656,991.99</span>
+          <span>Median</span><span class="track"><i class="median" style="width:58.45043%"></i></span><span>$571,000</span>
+        </li>
+        <li>
+          <strong>Iowa City, IA</strong><b>+13.96%</b>
+          <span>Mean</span><span class="track"><i style="width:39.89513%"></i></span><span>$389,733.99</span>
+          <span>Median</span><span class="track"><i class="median" style="width:35.00884%"></i></span><span>$342,000</span>
+        </li>
+        <li>
+          <strong>Chapel Hill, NC</strong><b>+13.89%</b>
+          <span>Mean</span><span class="track"><i style="width:85.69151%"></i></span><span>$837,117.08</span>
+          <span>Median</span><span class="track"><i class="median" style="width:75.23829%"></i></span><span>$735,000</span>
+        </li>
+        <li>
+          <strong>Madison, WI</strong><b>+13.34%</b>
+          <span>Mean</span><span class="track"><i style="width:48.84290%"></i></span><span>$477,144.44</span>
+          <span>Median</span><span class="track"><i class="median" style="width:43.09568%"></i></span><span>$421,000</span>
+        </li>
+        <li>
+          <strong>Newberry, FL</strong><b>+12.97%</b>
+          <span>Mean</span><span class="track"><i style="width:50.88152%"></i></span><span>$497,059.61</span>
+          <span>Median</span><span class="track"><i class="median" style="width:45.04010%"></i></span><span>$439,995</span>
+        </li>
+        <li>
+          <strong>State College, PA</strong><b>+10.12%</b>
+          <span>Mean</span><span class="track"><i style="width:48.47027%"></i></span><span>$473,504.15</span>
+          <span>Median</span><span class="track"><i class="median" style="width:44.01696%"></i></span><span>$430,000</span>
+        </li>
+        <li>
+          <strong>Davis, CA</strong><b>+9.89%</b>
+          <span>Mean</span><span class="track"><i style="width:100.00000%"></i></span><span>$976,896.14</span>
+          <span>Median</span><span class="track"><i class="median" style="width:91.00251%"></i></span><span>$889,000</span>
+        </li>
+        <li>
+          <strong>West Lafayette, IN</strong><b>+9.67%</b>
+          <span>Mean</span><span class="track"><i style="width:42.65060%"></i></span><span>$416,652.09</span>
+          <span>Median</span><span class="track"><i class="median" style="width:38.88847%"></i></span><span>$379,900</span>
+        </li>
+        <li>
+          <strong>Pittsboro, NC</strong><b>+8.83%</b>
+          <span>Mean</span><span class="track"><i style="width:97.70300%"></i></span><span>$954,456.85</span>
+          <span>Median</span><span class="track"><i class="median" style="width:89.77264%"></i></span><span>$876,985.50</span>
+        </li>
+        <li>
+          <strong>Lafayette, IN</strong><b>+8.77%</b>
+          <span>Mean</span><span class="track"><i style="width:28.94849%"></i></span><span>$282,796.66</span>
+          <span>Median</span><span class="track"><i class="median" style="width:26.61491%"></i></span><span>$260,000</span>
+        </li>
+        <li>
+          <strong>Urbana, IL</strong><b>+7.24%</b>
+          <span>Mean</span><span class="track"><i style="width:25.23798%"></i></span><span>$246,548.81</span>
+          <span>Median</span><span class="track"><i class="median" style="width:23.53372%"></i></span><span>$229,900</span>
+        </li>
+        <li>
+          <strong>Savoy, IL</strong><b>+4.31%</b>
+          <span>Mean</span><span class="track"><i style="width:42.99875%"></i></span><span>$420,053.16</span>
+          <span>Median</span><span class="track"><i class="median" style="width:41.22240%"></i></span><span>$402,700</span>
+        </li>
+        <li>
+          <strong>Carrboro, NC</strong><b>+1.87%</b>
+          <span>Mean</span><span class="track"><i style="width:62.69803%"></i></span><span>$612,494.66</span>
+          <span>Median</span><span class="track"><i class="median" style="width:61.54697%"></i></span><span>$601,250</span>
+        </li>
+      </ol>
+    </section>
+    <section id="q3">
+      <p class="eyebrow">Q3</p>
+      <h2>How does the price range change the rankings?</h2>
+      <p>Rank 1 has the highest mean sale price. Keeping only sales from $10,000 through $5,000,000 inclusive changed 3 of the 18 city rankings.</p>
+      <ul><li><strong>Athens, GA</strong> moved down 2 places from rank 9 to 11.</li><li><strong>Madison, WI</strong> moved up 1 place from rank 10 to 9.</li><li><strong>State College, PA</strong> moved up 1 place from rank 11 to 10.</li></ul>
+      <div class="slope">
+        <strong>All sales<br/>35,442 rows</strong><span></span><strong>In range<br/>35,371 rows</strong>
+        <div><div class="same">Davis, CA <b>1</b></div><div class="same">Pittsboro, NC <b>2</b></div><div class="same">Chapel Hill, NC <b>3</b></div><div class="same">Charlottesville, VA <b>4</b></div><div class="same">Middleton, WI <b>5</b></div><div class="same">Ann Arbor, MI <b>6</b></div><div class="same">Carrboro, NC <b>7</b></div><div class="same">Newberry, FL <b>8</b></div><div class="down">Athens, GA <b>9</b></div><div class="up">Madison, WI <b>10</b></div><div class="up">State College, PA <b>11</b></div><div class="same">Savoy, IL <b>12</b></div><div class="same">West Lafayette, IN <b>13</b></div><div class="same">Gainesville, FL <b>14</b></div><div class="same">Iowa City, IA <b>15</b></div><div class="same">Lafayette, IN <b>16</b></div><div class="same">Champaign, IL <b>17</b></div><div class="same">Urbana, IL <b>18</b></div></div>
+        <svg style="height:54em" aria-hidden="true" viewBox="0 0 100 18" preserveAspectRatio="none"><line class="same" x1="0" y1="0.5" x2="100" y2="0.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="1.5" x2="100" y2="1.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="2.5" x2="100" y2="2.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="3.5" x2="100" y2="3.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="4.5" x2="100" y2="4.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="5.5" x2="100" y2="5.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="6.5" x2="100" y2="6.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="7.5" x2="100" y2="7.5" vector-effect="non-scaling-stroke"/><line class="down" x1="0" y1="8.5" x2="100" y2="10.5" vector-effect="non-scaling-stroke"/><line class="up" x1="0" y1="9.5" x2="100" y2="8.5" vector-effect="non-scaling-stroke"/><line class="up" x1="0" y1="10.5" x2="100" y2="9.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="11.5" x2="100" y2="11.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="12.5" x2="100" y2="12.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="13.5" x2="100" y2="13.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="14.5" x2="100" y2="14.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="15.5" x2="100" y2="15.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="16.5" x2="100" y2="16.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="17.5" x2="100" y2="17.5" vector-effect="non-scaling-stroke"/></svg>
+        <div><div class="same"><b>1</b> Davis, CA</div><div class="same"><b>2</b> Pittsboro, NC</div><div class="same"><b>3</b> Chapel Hill, NC</div><div class="same"><b>4</b> Charlottesville, VA</div><div class="same"><b>5</b> Middleton, WI</div><div class="same"><b>6</b> Ann Arbor, MI</div><div class="same"><b>7</b> Carrboro, NC</div><div class="same"><b>8</b> Newberry, FL</div><div class="up"><b>9</b> Madison, WI</div><div class="up"><b>10</b> State College, PA</div><div class="down"><b>11</b> Athens, GA</div><div class="same"><b>12</b> Savoy, IL</div><div class="same"><b>13</b> West Lafayette, IN</div><div class="same"><b>14</b> Gainesville, FL</div><div class="same"><b>15</b> Iowa City, IA</div><div class="same"><b>16</b> Lafayette, IN</div><div class="same"><b>17</b> Champaign, IL</div><div class="same"><b>18</b> Urbana, IL</div></div>
+      </div>
+    </section>
+
     <p>Source values are as reported, not independently verified against county records. These medians describe the sales in this dataset, not all homes in each city.</p>
     <p><a href="data/college_town_home_sales.csv">Original CSV data</a> · <a href="docs/data_description_sheet.md">Data description and limitations</a></p>
   </main>

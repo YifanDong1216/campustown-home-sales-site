@@ -50,6 +50,6 @@ College-town home sales dataset, version 1.0 (2026). University of Illinois-Delo
 
 _For teams: replace this line with each member's name and what they did. If you worked alone, delete this section._
 
-## Rebuild the city median page
+## Rebuild the city price analysis
 
-Run `python3 scripts/build_city_prices.py` from the repository root using Python's standard library. It reads the original CSV and rewrites `index.html` with exact Q1 city/state medians for sales from $10,000 through $5,000,000 inclusive. Commit both the script and generated page. The committed page works directly on GitHub Pages without a build step or JavaScript.
+Run `python3 scripts/build_city_prices.py` from the repository root using Python's standard library. It reads the original CSV and rewrites `index.html` with exact Q1 city/state medians for sales from $10,000 through $5,000,000 inclusive. Q2 compares means and medians using every CSV row. Q3 ranks unrounded means before and after applying the Q1 range. Commit both the script and generated page. The committed page works directly on GitHub Pages without a build step or JavaScript.

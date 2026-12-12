@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>College-town home sales by city</title>
+  <title>College-town home sales by city and campus</title>
   <link rel="icon" href="data:,">
   <style>
     :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172e3c; background: #f4f7f8; }
@@ -54,6 +54,20 @@
       .pairs li { padding: .5rem .2rem; }
       .slope { grid-template-columns: 42% 16% 42%; }
     }
+    .campus { padding: 0; background: white; font-variant-numeric: tabular-nums; }
+    .campus li { display: grid; grid-template-columns: 40% 1fr 12ch; gap: .8rem; align-items: center; padding: .7rem; border-bottom: 1px solid #d8e1e5; line-height: 1.3; }
+    .campus small { display: block; color: #435a66; margin-top: .2rem; }
+    .campus b { text-align: right; }
+    .campus .focus { color: #00624e; background: #e5f6ef; }
+    .campus .loss { color: #a33c15; background: #fff2eb; }
+    .axis { position: relative; height: .8rem; background: #dee8ed; }
+    .axis i { position: absolute; height: 100%; background: #568294; }
+    .focus i, .loss i { background: currentColor; }
+    .axis::after { content: ""; position: absolute; left: var(--zero); inset-block: -.18rem; border-left: 1px solid #172e3c; }
+    @media (max-width: 42rem) {
+      .campus li { grid-template-columns: 1fr auto; font-size: .875rem; gap: .5rem; }
+      .axis { grid-area: 2 / 1 / 3 / 3; }
+    }
   </style>
 </head>
 <body>
@@ -61,7 +75,7 @@
     <p class="eyebrow">College-town home sales · Q1</p>
     <h1>Which city had the highest median sale price?</h1>
     <p><strong>Davis, CA had the highest median sale price at $889,000.</strong></p>
-    <p>Q1 includes 35,371 sales across 18 cities and towns, priced from $10,000 to $5,000,000 inclusive. Visitor filters do not affect Q1–Q3.</p>
+    <p>Q1 includes 35,371 sales across 18 cities and towns, priced from $10,000 to $5,000,000 inclusive. Visitor filters do not affect Q1–Q6.</p>
     <table>
       <caption>Median sale price by city (USD)</caption>
       <thead><tr><th scope="col">City, state</th><th scope="col">Median price</th><th scope="col">Sales</th></tr></thead>
@@ -206,6 +220,200 @@
         <svg style="height:54em" aria-hidden="true" viewBox="0 0 100 18" preserveAspectRatio="none"><line class="same" x1="0" y1="0.5" x2="100" y2="0.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="1.5" x2="100" y2="1.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="2.5" x2="100" y2="2.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="3.5" x2="100" y2="3.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="4.5" x2="100" y2="4.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="5.5" x2="100" y2="5.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="6.5" x2="100" y2="6.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="7.5" x2="100" y2="7.5" vector-effect="non-scaling-stroke"/><line class="down" x1="0" y1="8.5" x2="100" y2="10.5" vector-effect="non-scaling-stroke"/><line class="up" x1="0" y1="9.5" x2="100" y2="8.5" vector-effect="non-scaling-stroke"/><line class="up" x1="0" y1="10.5" x2="100" y2="9.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="11.5" x2="100" y2="11.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="12.5" x2="100" y2="12.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="13.5" x2="100" y2="13.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="14.5" x2="100" y2="14.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="15.5" x2="100" y2="15.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="16.5" x2="100" y2="16.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="17.5" x2="100" y2="17.5" vector-effect="non-scaling-stroke"/></svg>
         <div><div class="same"><b>1</b> Davis, CA</div><div class="same"><b>2</b> Pittsboro, NC</div><div class="same"><b>3</b> Chapel Hill, NC</div><div class="same"><b>4</b> Charlottesville, VA</div><div class="same"><b>5</b> Middleton, WI</div><div class="same"><b>6</b> Ann Arbor, MI</div><div class="same"><b>7</b> Carrboro, NC</div><div class="same"><b>8</b> Newberry, FL</div><div class="up"><b>9</b> Madison, WI</div><div class="up"><b>10</b> State College, PA</div><div class="down"><b>11</b> Athens, GA</div><div class="same"><b>12</b> Savoy, IL</div><div class="same"><b>13</b> West Lafayette, IN</div><div class="same"><b>14</b> Gainesville, FL</div><div class="same"><b>15</b> Iowa City, IA</div><div class="same"><b>16</b> Lafayette, IN</div><div class="same"><b>17</b> Champaign, IL</div><div class="same"><b>18</b> Urbana, IL</div></div>
       </div>
+    </section>
+
+    <section id="q4">
+      <p class="eyebrow">Q4</p>
+      <h2>Where did median sale prices rise most from 2024 to 2025?</h2>
+      <p><strong>Largest increase</strong> · University of Illinois Urbana-Champaign (+7.551020%, exactly 370/49%).</p>
+      <p><strong>Declines</strong> · The University of North Carolina at Chapel Hill (-4.630872%, exactly -690/149%) and University of California, Davis (-1.666667%, exactly -5/3%).</p>
+      <p>Q4–Q6 group sales by university and include prices from $10,000 to $5,000,000 inclusive.
+      The closing date places 11,632 sales in 2024 and 12,278 in 2025.
+      Each bar shows the change relative to the 2024 median. Declines extend left of zero.</p>
+      <ul class="campus" style="--zero:38.014392%">
+        <li class="focus">
+          <span>University of Illinois Urbana-Champaign<small>$245,000 → $263,500</small></span>
+          <span class="axis" aria-hidden="true"><i style="left:38.014392%;width:61.985608%"></i></span>
+          <b>+7.551020%</b>
+        </li>
+        <li class="">
+          <span>University of Virginia<small>$614,923 → $650,000</small></span>
+          <span class="axis" aria-hidden="true"><i style="left:38.014392%;width:46.825986%"></i></span>
+          <b>+5.704291%</b>
+        </li>
+        <li class="">
+          <span>University of Wisconsin-Madison<small>$430,000 → $450,000</small></span>
+          <span class="axis" aria-hidden="true"><i style="left:38.014392%;width:38.180953%"></i></span>
+          <b>+4.651163%</b>
+        </li>
+        <li class="">
+          <span>The Pennsylvania State University<small>$425,000 → $439,000</small></span>
+          <span class="axis" aria-hidden="true"><i style="left:38.014392%;width:27.041098%"></i></span>
+          <b>+3.294118%</b>
+        </li>
+        <li class="">
+          <span>The University of Iowa<small>$345,000 → $355,000</small></span>
+          <span class="axis" aria-hidden="true"><i style="left:38.014392%;width:23.793927%"></i></span>
+          <b>+2.898551%</b>
+        </li>
+        <li class="">
+          <span>University of Michigan<small>$571,000 → $585,000</small></span>
+          <span class="axis" aria-hidden="true"><i style="left:38.014392%;width:20.126912%"></i></span>
+          <b>+2.451839%</b>
+        </li>
+        <li class="">
+          <span>Purdue University<small>$301,000 → $307,000</small></span>
+          <span class="axis" aria-hidden="true"><i style="left:38.014392%;width:16.363266%"></i></span>
+          <b>+1.993355%</b>
+        </li>
+        <li class="">
+          <span>University of Florida<small>$355,000 → $360,000</small></span>
+          <span class="axis" aria-hidden="true"><i style="left:38.014392%;width:11.561838%"></i></span>
+          <b>+1.408451%</b>
+        </li>
+        <li class="">
+          <span>University of Georgia<small>$370,950 → $374,950</small></span>
+          <span class="axis" aria-hidden="true"><i style="left:38.014392%;width:8.851764%"></i></span>
+          <b>+1.078312%</b>
+        </li>
+        <li class="loss">
+          <span>University of California, Davis<small>$900,000 → $885,000</small></span>
+          <span class="axis" aria-hidden="true"><i style="left:24.332884%;width:13.681508%"></i></span>
+          <b>-1.666667%</b>
+        </li>
+        <li class="loss">
+          <span>The University of North Carolina at Chapel Hill<small>$745,000 → $710,500</small></span>
+          <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:38.014392%"></i></span>
+          <b>-4.630872%</b>
+        </li></ul>
+    </section>
+    <section id="q5">
+      <p class="eyebrow">Q5</p>
+      <h2>Where did homes go under contract fastest?</h2>
+      <p><strong>Fastest at 7 days</strong> · University of Illinois Urbana-Champaign, University of Michigan, University of Virginia, University of Wisconsin-Madison.</p>
+      <p><strong>Slowest at 27 days</strong> · University of Georgia.</p>
+      <p>Median days from listing to contract for 28,028 sales with both dates.
+      Missing dates vary by campus, so these medians describe only sales with recorded dates.</p>
+      <ul class="campus" style="--zero:0.000000%">
+        <li class="focus">
+          <span>University of Illinois Urbana-Champaign</span>
+          <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:25.925926%"></i></span>
+          <b>7 days</b>
+        </li>
+        <li class="focus">
+          <span>University of Michigan</span>
+          <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:25.925926%"></i></span>
+          <b>7 days</b>
+        </li>
+        <li class="focus">
+          <span>University of Virginia</span>
+          <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:25.925926%"></i></span>
+          <b>7 days</b>
+        </li>
+        <li class="focus">
+          <span>University of Wisconsin-Madison</span>
+          <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:25.925926%"></i></span>
+          <b>7 days</b>
+        </li>
+        <li class="">
+          <span>The Pennsylvania State University</span>
+          <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:29.629630%"></i></span>
+          <b>8 days</b>
+        </li>
+        <li class="">
+          <span>Purdue University</span>
+          <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:37.037037%"></i></span>
+          <b>10 days</b>
+        </li>
+        <li class="">
+          <span>The University of North Carolina at Chapel Hill</span>
+          <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:37.037037%"></i></span>
+          <b>10 days</b>
+        </li>
+        <li class="">
+          <span>University of California, Davis</span>
+          <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:40.740741%"></i></span>
+          <b>11 days</b>
+        </li>
+        <li class="">
+          <span>The University of Iowa</span>
+          <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:87.037037%"></i></span>
+          <b>23.5 days</b>
+        </li>
+        <li class="">
+          <span>University of Florida</span>
+          <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:92.592593%"></i></span>
+          <b>25 days</b>
+        </li>
+        <li class="focus">
+          <span>University of Georgia</span>
+          <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:100.000000%"></i></span>
+          <b>27 days</b>
+        </li></ul>
+    </section>
+    <section id="q6">
+      <p class="eyebrow">Q6</p>
+      <h2>Where were annual property taxes highest relative to sale prices?</h2>
+      <p><strong>Highest</strong> · University of Illinois Urbana-Champaign (1.929789%).</p>
+      <p><strong>Lowest</strong> · Purdue University (0.630094%).</p>
+      <p>For 34,683 sales, annual tax was positive and strictly below 10% of the sale price.
+      Each percentage divides total annual tax by total sale price for those same sales in the campus area.</p>
+      <ul class="campus" style="--zero:0.000000%">
+        <li class="focus">
+          <span>University of Illinois Urbana-Champaign</span>
+          <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:100.000000%"></i></span>
+          <b>1.929789%</b>
+        </li>
+        <li class="">
+          <span>University of Michigan</span>
+          <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:78.471875%"></i></span>
+          <b>1.514342%</b>
+        </li>
+        <li class="">
+          <span>University of Wisconsin-Madison</span>
+          <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:74.330962%"></i></span>
+          <b>1.434431%</b>
+        </li>
+        <li class="">
+          <span>The University of Iowa</span>
+          <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:70.597541%"></i></span>
+          <b>1.362384%</b>
+        </li>
+        <li class="">
+          <span>University of Florida</span>
+          <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:62.544092%"></i></span>
+          <b>1.206969%</b>
+        </li>
+        <li class="">
+          <span>University of California, Davis</span>
+          <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:57.952010%"></i></span>
+          <b>1.118352%</b>
+        </li>
+        <li class="">
+          <span>The Pennsylvania State University</span>
+          <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:55.640809%"></i></span>
+          <b>1.073750%</b>
+        </li>
+        <li class="">
+          <span>University of Georgia</span>
+          <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:42.838331%"></i></span>
+          <b>0.826690%</b>
+        </li>
+        <li class="">
+          <span>The University of North Carolina at Chapel Hill</span>
+          <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:40.432854%"></i></span>
+          <b>0.780269%</b>
+        </li>
+        <li class="">
+          <span>University of Virginia</span>
+          <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:39.773502%"></i></span>
+          <b>0.767545%</b>
+        </li>
+        <li class="focus">
+          <span>Purdue University</span>
+          <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:32.650914%"></i></span>
+          <b>0.630094%</b>
+        </li></ul>
     </section>
 
     <p>Source values are as reported, not independently verified against county records. These medians describe the sales in this dataset, not all homes in each city.</p>

@@ -53,3 +53,5 @@ _For teams: replace this line with each member's name and what they did. If you 
 ## Rebuild the city price analysis
 
 Run `python3 scripts/build_city_prices.py` from the repository root using Python's standard library. It reads the original CSV and rewrites `index.html` with exact Q1 city/state medians for sales from $10,000 through $5,000,000 inclusive. Q2 compares means and medians using every CSV row. Q3 ranks unrounded means before and after applying the Q1 range. Commit both the script and generated page. The committed page works directly on GitHub Pages without a build step or JavaScript.
+
+Q4–Q6 group the same price range as Q1 by university. Q4 uses closing years for the change in median price. Q5 requires both listing and contract dates. Q6 sums tax and sale price over the same records with positive annual tax strictly below 10% of price.

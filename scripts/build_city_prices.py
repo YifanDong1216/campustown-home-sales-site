@@ -1,6 +1,7 @@
 """Rebuild the static homepage from the original CSV (standard library only)."""
 import csv
 from collections import defaultdict
+from datetime import date
 from fractions import Fraction
 from html import escape
 from pathlib import Path
@@ -9,9 +10,14 @@ from statistics import median
 ROOT = Path(__file__).resolve().parents[1]
 all_sales = defaultdict(list)
 groups = defaultdict(list)
+annual = defaultdict(lambda: defaultdict(list))
+market = defaultdict(list)
+taxes = defaultdict(Fraction)
+taxable_prices = defaultdict(int)
+tax_count = 0
 excluded = 0
 with (ROOT / 'data/college_town_home_sales.csv').open(newline='', encoding='utf-8') as source:
-    for row in csv.DictReader(source):  # Identifiers remain text; only price is converted.
+    for row in csv.DictReader(source):  # Identifiers remain text.
         price = int(row['sale_price'])
         key = row["city"], row["state"]
         all_sales[key].append(price)
@@ -19,6 +25,18 @@ with (ROOT / 'data/college_town_home_sales.csv').open(newline='', encoding='utf-
             excluded += 1
             continue
         groups[key].append(price)
+        campus = row['university']
+        year = row['sale_date'][:4]
+        if year in ('2024', '2025'):
+            annual[campus][year].append(price)
+        if row['contract_date'] and row['list_date']:
+            elapsed = date.fromisoformat(row['contract_date']) - date.fromisoformat(row['list_date'])
+            market[campus].append(elapsed.days)
+        tax = Fraction(row['tax_annual_amount'] or '0')
+        if 0 < tax * 10 < price:
+            taxes[campus] += tax
+            taxable_prices[campus] += price
+            tax_count += 1
 
 
 def dollars(value):
@@ -128,12 +146,98 @@ questions = f"""
     </section>
 """
 
+# Q4–Q6 share the price range, but each has its own eligible rows.
+changes = {}
+year_labels = {}
+for campus, years in annual.items():
+    start, end = (Fraction(median(years[y])) for y in ('2024', '2025'))
+    changes[campus] = 100 * (end - start) / start
+    year_labels[campus] = f'{dollars(start)} → {dollars(end)}'
+
+durations = {u: median(days) for u, days in market.items()}
+rates = {u: 100 * taxes[u] / taxable_prices[u] for u in taxes}
+
+
+def extremes(values, select):
+    target = select(values.values())
+    return sorted(u for u in values if values[u] == target)
+
+
+def campus_chart(values, format_value, highlights, labels=None, ascending=False):
+    low = min(0, min(values.values()))
+    span = max(values.values()) - low
+    origin = float(-low / span)
+    bars = []
+    for u in sorted(values, key=values.get, reverse=not ascending):
+        value = values[u]
+        start = float((min(value, 0) - low) / span)
+        width = float(abs(value) / span)
+        color = 'loss' if value < 0 else 'focus' if u in highlights else ''
+        note = f'<small>{labels[u]}</small>' if labels else ''
+        bars.append(f"""
+        <li class="{color}">
+          <span>{escape(u)}{note}</span>
+          <span class="axis" aria-hidden="true"><i style="left:{start:.6%};width:{width:.6%}"></i></span>
+          <b>{format_value(value)}</b>
+        </li>""")
+    return f'<ul class="campus" style="--zero:{origin:.6%}">' + ''.join(bars) + '</ul>'
+
+
+def signed(value):
+    return f'{float(value):+.6f}%'
+
+
+def change_text(u):
+    v = changes[u]
+    return f'{escape(u)} ({signed(v)}, exactly {v.numerator}/{v.denominator}%)'
+
+
+def names(areas):
+    return ', '.join(map(escape, areas))
+
+
+leaders4 = extremes(changes, max)
+declines = sorted(u for u in changes if changes[u] < 0)
+fast, slow = extremes(durations, min), extremes(durations, max)
+high, low = extremes(rates, max), extremes(rates, min)
+year_counts = [sum(len(y[k]) for y in annual.values()) for k in ('2024', '2025')]
+questions += f"""
+    <section id="q4">
+      <p class="eyebrow">Q4</p>
+      <h2>Where did median sale prices rise most from 2024 to 2025?</h2>
+      <p><strong>Largest increase</strong> · {' and '.join(map(change_text, leaders4))}.</p>
+      <p><strong>Declines</strong> · {' and '.join(map(change_text, declines))}.</p>
+      <p>Q4–Q6 group sales by university and include prices from $10,000 to $5,000,000 inclusive.
+      The closing date places {year_counts[0]:,} sales in 2024 and {year_counts[1]:,} in 2025.
+      Each bar shows the change relative to the 2024 median. Declines extend left of zero.</p>
+      {campus_chart(changes, signed, leaders4, year_labels)}
+    </section>
+    <section id="q5">
+      <p class="eyebrow">Q5</p>
+      <h2>Where did homes go under contract fastest?</h2>
+      <p><strong>Fastest at {min(durations.values()):g} days</strong> · {names(fast)}.</p>
+      <p><strong>Slowest at {max(durations.values()):g} days</strong> · {names(slow)}.</p>
+      <p>Median days from listing to contract for {sum(map(len, market.values())):,} sales with both dates.
+      Missing dates vary by campus, so these medians describe only sales with recorded dates.</p>
+      {campus_chart(durations, lambda v: f'{v:g} days', fast + slow, ascending=True)}
+    </section>
+    <section id="q6">
+      <p class="eyebrow">Q6</p>
+      <h2>Where were annual property taxes highest relative to sale prices?</h2>
+      <p><strong>Highest</strong> · {names(high)} ({float(max(rates.values())):.6f}%).</p>
+      <p><strong>Lowest</strong> · {names(low)} ({float(min(rates.values())):.6f}%).</p>
+      <p>For {tax_count:,} sales, annual tax was positive and strictly below 10% of the sale price.
+      Each percentage divides total annual tax by total sale price for those same sales in the campus area.</p>
+      {campus_chart(rates, lambda v: f'{float(v):.6f}%', high + low)}
+    </section>
+"""
+
 page = '''<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>College-town home sales by city</title>
+  <title>College-town home sales by city and campus</title>
   <link rel="icon" href="data:,">
   <style>
     :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172e3c; background: #f4f7f8; }
@@ -184,6 +288,20 @@ page = '''<!DOCTYPE html>
       .pairs li { padding: .5rem .2rem; }
       .slope { grid-template-columns: 42% 16% 42%; }
     }
+    .campus { padding: 0; background: white; font-variant-numeric: tabular-nums; }
+    .campus li { display: grid; grid-template-columns: 40% 1fr 12ch; gap: .8rem; align-items: center; padding: .7rem; border-bottom: 1px solid #d8e1e5; line-height: 1.3; }
+    .campus small { display: block; color: #435a66; margin-top: .2rem; }
+    .campus b { text-align: right; }
+    .campus .focus { color: #00624e; background: #e5f6ef; }
+    .campus .loss { color: #a33c15; background: #fff2eb; }
+    .axis { position: relative; height: .8rem; background: #dee8ed; }
+    .axis i { position: absolute; height: 100%; background: #568294; }
+    .focus i, .loss i { background: currentColor; }
+    .axis::after { content: ""; position: absolute; left: var(--zero); inset-block: -.18rem; border-left: 1px solid #172e3c; }
+    @media (max-width: 42rem) {
+      .campus li { grid-template-columns: 1fr auto; font-size: .875rem; gap: .5rem; }
+      .axis { grid-area: 2 / 1 / 3 / 3; }
+    }
   </style>
 </head>
 <body>
@@ -191,7 +309,7 @@ page = '''<!DOCTYPE html>
     <p class="eyebrow">College-town home sales · Q1</p>
     <h1>Which city had the highest median sale price?</h1>
     <p><strong>ANSWER</strong></p>
-    <p>Q1 includes INCLUDED sales across CITIES cities and towns, priced from $10,000 to $5,000,000 inclusive. Visitor filters do not affect Q1–Q3.</p>
+    <p>Q1 includes INCLUDED sales across CITIES cities and towns, priced from $10,000 to $5,000,000 inclusive. Visitor filters do not affect Q1–Q6.</p>
     <table>
       <caption>Median sale price by city (USD)</caption>
       <thead><tr><th scope="col">City, state</th><th scope="col">Median price</th><th scope="col">Sales</th></tr></thead>

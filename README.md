@@ -55,3 +55,7 @@ _For teams: replace this line with each member's name and what they did. If you 
 Run `python3 scripts/build_city_prices.py` from the repository root using Python's standard library. It reads the original CSV and rewrites `index.html` with exact Q1 city/state medians for sales from $10,000 through $5,000,000 inclusive. Q2 compares means and medians using every CSV row. Q3 ranks unrounded means before and after applying the Q1 range. Commit both the script and generated page. The committed page works directly on GitHub Pages without a build step or JavaScript.
 
 Q4–Q6 group the same price range as Q1 by university. Q4 uses closing years for the change in median price. Q5 requires both listing and contract dates. Q6 sums tax and sale price over the same records with positive annual tax strictly below 10% of price.
+
+## Interactive questions
+
+The generator inserts `scripts/explore.html` below Q6. GitHub Pages serves `explore.css` and `explore.js` directly. The browser loads the original CSV once and updates only the question whose controls changed. Q7, Q8 and Q10 use the inclusive Q1 range. Q9 includes all dated sales. Q10 counts matching sales even when distance is missing and calculates its median using recorded distances only.

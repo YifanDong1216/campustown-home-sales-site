@@ -1,0 +1,44 @@
+    <nav aria-label="Interactive questions">
+      <a href="#q7">Q7 · Bedrooms</a>
+      <a href="#q8">Q8 · Time on market</a>
+      <a href="#q9">Q9 · Monthly sales</a>
+      <a href="#q10">Q10 · Distance</a>
+    </nav>
+    <div id="explore">
+      <noscript>Enable JavaScript to explore Q7–Q10.</noscript>
+      <p id="loading" role="status">Loading sales from the original CSV…</p>
+      <section id="q7">
+        <p class="eyebrow">Q7</p>
+        <h2>Which city has the lowest median price for this bedroom count?</h2>
+        <p>Sales from $10,000 through $5,000,000, inclusive.</p>
+        <fieldset disabled><label>Exact bedrooms<select id="beds"></select></label></fieldset>
+      </section>
+      <section id="q8">
+        <p class="eyebrow">Q8</p>
+        <h2>Where do homes in this price range go under contract fastest?</h2>
+        <p>Days run from listing to contract. Both dates are required. Both price limits are included within the $10,000–$5,000,000 range.</p>
+        <fieldset disabled>
+          <label>Minimum price ($)<input id="minPrice" type="number" step="any" value="200000"></label>
+          <label>Maximum price ($)<input id="maxPrice" type="number" step="any" value="400000"></label>
+        </fieldset>
+      </section>
+      <section id="q9">
+        <p class="eyebrow">Q9</p>
+        <h2>Which months saw the most sales?</h2>
+        <p>Monthly closings include all prices. A zero means no sales were recorded for that month in the dataset.</p>
+        <fieldset disabled>
+          <label>City and state<select id="city"></select></label>
+          <label>Closing year<select id="year"></select></label>
+        </fieldset>
+      </section>
+      <section id="q10">
+        <p class="eyebrow">Q10</p>
+        <h2>How close to campus are homes within your budget?</h2>
+        <p>Sales must be within $10,000–$5,000,000. Both the budget and bedroom thresholds are inclusive. Sales missing a distance count as matches but are excluded from the median.</p>
+        <fieldset disabled>
+          <label>Campus area<select id="campus"></select></label>
+          <label>Maximum budget ($)<input id="budget" type="number" step="any" value="400000"></label>
+          <label>Minimum bedrooms<select id="minimum"></select></label>
+        </fieldset>
+      </section>
+    </div>

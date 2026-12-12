@@ -68,6 +68,13 @@
       .campus li { grid-template-columns: 1fr auto; font-size: .875rem; gap: .5rem; }
       .axis { grid-area: 2 / 1 / 3 / 3; }
     }
+    #insights h3 { color: #185e70; margin-top: 1.6rem; }
+    #insights table { max-width: 38rem; margin: 1.4rem 0; }
+    #insights td { width: auto; }
+    #insights td:last-child { background: #def3e9; font-weight: 600; }
+    @media (max-width: 24rem) {
+      #insights table { font-size: .78rem; }
+    }
   </style>
   <link rel="stylesheet" href="explore.css">
   <script defer src="explore.js"></script>
@@ -462,6 +469,27 @@
         </fieldset>
       </section>
     </div>
+    <section id="insights">
+      <p class="eyebrow">Part 2</p>
+      <h2>Insights</h2>
+      <h3>P1 — Data quality</h3>
+      <p>How much can one sale change the picture of a local housing market? In Athens, GA, one of the 2,814 sales has a reported price of $81,510,000. The data description sheet flags this problem in <a href="https://github.com/YifanDong1216/campustown-home-sales-site/blob/main/docs/data_description_sheet.md#L204-L207">“Five things that will bite you,” item 3, “Some prices are impossible.”</a> The CSV alone cannot tell us whether that price is accurate. We can still measure how much it affects the results.</p>
+      <table>
+        <caption>Athens, GA · Removing only the $81,510,000 sale</caption>
+        <thead><tr><th scope="col">Sale price</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Mean</th><td>$491,376.90</td><td>$462,575.39</td></tr>
+          <tr><th scope="row">Median</th><td>$370,000</td><td>$370,000</td></tr>
+        </tbody>
+      </table>
+      <p>The mean divides the total sale price by the number of sales. Removing the largest sale takes $81,510,000 out of the total while reducing the count by just one. The median depends on the middle of the sorted prices. In Athens, the two middle prices before removal and the single middle price afterward were all $370,000.</p>
+      <p><a href="#q3">Q3</a> asks a separate question. What happens to the rankings when every city follows the same price rule? Keeping sales from $10,000 through $5,000,000 inclusive leaves 2,805 Athens sales, compared with 2,813 in the single-sale test. The filtered mean is $455,638.72, and Athens moves from rank 9 to rank 11 by mean sale price.</p>
+      <h3>P2 — Working with a coding agent</h3>
+      <p>Codex helped me turn calculations from a CSV into an interactive webpage. For <a href="#q8">Q8</a>, I wanted to know what a visitor would see if they entered the same price in both boxes. That gave me a way to check whether the page included sales exactly at the limits.</p>
+      <p>With both inputs set to $250,000, the browser test confirmed that the chart and written answer updated together. Savoy, IL, had the shortest median time on market at 3 days from 1 sale. A second test used $1–$9,999. That entire range falls below the project’s minimum price, and the page displayed the no-matching-sales message.</p>
+      <p>In a Jupyter notebook, I could use pandas or SQL to inspect the rows behind the first result. I could filter for Savoy sales at that exact price, require both dates, and subtract the listing date from the contract date. With only one qualifying row, I could check the median directly against that interval.</p>
+      <p>I prefer using Codex to build the website and pandas or SQL to check key results. For Q8, the browser test showed whether both the chart and written answer responded to a visitor’s input, while a notebook would let me inspect the exact sale behind the three-day result.</p>
+    </section>
     <p>Source values are as reported, not independently verified against county records. These medians describe the sales in this dataset, not all homes in each city.</p>
     <p><a href="data/college_town_home_sales.csv">Original CSV data</a> · <a href="docs/data_description_sheet.md">Data description and limitations</a></p>
   </main>

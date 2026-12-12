@@ -15,6 +15,8 @@ market = defaultdict(list)
 taxes = defaultdict(Fraction)
 taxable_prices = defaultdict(int)
 tax_count = 0
+test_price = 250_000
+savoy_days = []
 excluded = 0
 with (ROOT / 'data/college_town_home_sales.csv').open(newline='', encoding='utf-8') as source:
     for row in csv.DictReader(source):  # Identifiers remain text.
@@ -32,6 +34,8 @@ with (ROOT / 'data/college_town_home_sales.csv').open(newline='', encoding='utf-
         if row['contract_date'] and row['list_date']:
             elapsed = date.fromisoformat(row['contract_date']) - date.fromisoformat(row['list_date'])
             market[campus].append(elapsed.days)
+            if key == ('Savoy', 'IL') and price == test_price:
+                savoy_days.append(elapsed.days)
         tax = Fraction(row['tax_annual_amount'] or '0')
         if 0 < tax * 10 < price:
             taxes[campus] += tax
@@ -232,6 +236,34 @@ questions += f"""
     </section>
 """
 
+# Keep the single-sale comparison separate from Q3's citywide rankings.
+athens = ('Athens', 'GA')
+original = sorted(all_sales[athens])
+without_top = original[:-1]
+insights = f"""
+    <section id="insights">
+      <p class="eyebrow">Part 2</p>
+      <h2>Insights</h2>
+      <h3>P1 — Data quality</h3>
+      <p>How much can one sale change the picture of a local housing market? In Athens, GA, one of the {len(original):,} sales has a reported price of {dollars(original[-1])}. The data description sheet flags this problem in <a href="https://github.com/YifanDong1216/campustown-home-sales-site/blob/main/docs/data_description_sheet.md#L204-L207">“Five things that will bite you,” item 3, “Some prices are impossible.”</a> The CSV alone cannot tell us whether that price is accurate. We can still measure how much it affects the results.</p>
+      <table>
+        <caption>Athens, GA · Removing only the {dollars(original[-1])} sale</caption>
+        <thead><tr><th scope="col">Sale price</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Mean</th><td>{dollars(mean(original))}</td><td>{dollars(mean(without_top))}</td></tr>
+          <tr><th scope="row">Median</th><td>{dollars(median(original))}</td><td>{dollars(median(without_top))}</td></tr>
+        </tbody>
+      </table>
+      <p>The mean divides the total sale price by the number of sales. Removing the largest sale takes {dollars(original[-1])} out of the total while reducing the count by just one. The median depends on the middle of the sorted prices. In Athens, the two middle prices before removal and the single middle price afterward were all {dollars(median(original))}.</p>
+      <p><a href="#q3">Q3</a> asks a separate question. What happens to the rankings when every city follows the same price rule? Keeping sales from $10,000 through $5,000,000 inclusive leaves {len(groups[athens]):,} Athens sales, compared with {len(without_top):,} in the single-sale test. The filtered mean is {dollars(filtered[athens])}, and Athens moves from rank {before.index(athens)+1} to rank {after.index(athens)+1} by mean sale price.</p>
+      <h3>P2 — Working with a coding agent</h3>
+      <p>Codex helped me turn calculations from a CSV into an interactive webpage. For <a href="#q8">Q8</a>, I wanted to know what a visitor would see if they entered the same price in both boxes. That gave me a way to check whether the page included sales exactly at the limits.</p>
+      <p>With both inputs set to {dollars(test_price)}, the browser test confirmed that the chart and written answer updated together. Savoy, IL, had the shortest median time on market at {median(savoy_days):g} days from {len(savoy_days)} sale. A second test used $1–$9,999. That entire range falls below the project’s minimum price, and the page displayed the no-matching-sales message.</p>
+      <p>In a Jupyter notebook, I could use pandas or SQL to inspect the rows behind the first result. I could filter for Savoy sales at that exact price, require both dates, and subtract the listing date from the contract date. With only one qualifying row, I could check the median directly against that interval.</p>
+      <p>I prefer using Codex to build the website and pandas or SQL to check key results. For Q8, the browser test showed whether both the chart and written answer responded to a visitor’s input, while a notebook would let me inspect the exact sale behind the three-day result.</p>
+    </section>
+"""
+
 page = '''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -302,6 +334,13 @@ page = '''<!DOCTYPE html>
       .campus li { grid-template-columns: 1fr auto; font-size: .875rem; gap: .5rem; }
       .axis { grid-area: 2 / 1 / 3 / 3; }
     }
+    #insights h3 { color: #185e70; margin-top: 1.6rem; }
+    #insights table { max-width: 38rem; margin: 1.4rem 0; }
+    #insights td { width: auto; }
+    #insights td:last-child { background: #def3e9; font-weight: 600; }
+    @media (max-width: 24rem) {
+      #insights table { font-size: .78rem; }
+    }
   </style>
   <link rel="stylesheet" href="explore.css">
   <script defer src="explore.js"></script>
@@ -324,6 +363,7 @@ ROWS
     <p>Each city and state is calculated separately. The median is the middle sale price when prices are sorted; for an even number of sales, it is the average of the two middle prices. Every qualifying sale row is kept, including repeated street addresses that may represent separate units or sales. No filters are applied to dates or property type.</p>
 QUESTIONS
 EXPLORE
+INSIGHTS
     <p>Source values are as reported, not independently verified against county records. These medians describe the sales in this dataset, not all homes in each city.</p>
     <p><a href="data/college_town_home_sales.csv">Original CSV data</a> · <a href="docs/data_description_sheet.md">Data description and limitations</a></p>
   </main>
@@ -333,6 +373,7 @@ EXPLORE
 </body>
 </html>
 '''
+page = page.replace('INSIGHTS', insights.strip('\n'))
 page = page.replace('EXPLORE', (ROOT / 'scripts/explore.html').read_text(encoding='utf-8').rstrip())
 page = page.replace('QUESTIONS', questions)
 page = page.replace('ANSWER', answer)

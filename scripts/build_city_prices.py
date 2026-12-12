@@ -303,6 +303,8 @@ page = '''<!DOCTYPE html>
       .axis { grid-area: 2 / 1 / 3 / 3; }
     }
   </style>
+  <link rel="stylesheet" href="explore.css">
+  <script defer src="explore.js"></script>
 </head>
 <body>
   <main>
@@ -321,6 +323,7 @@ ROWS
     <p>The source includes implausible prices. We excluded EXCLUDED sales outside the stated range.</p>
     <p>Each city and state is calculated separately. The median is the middle sale price when prices are sorted; for an even number of sales, it is the average of the two middle prices. Every qualifying sale row is kept, including repeated street addresses that may represent separate units or sales. No filters are applied to dates or property type.</p>
 QUESTIONS
+EXPLORE
     <p>Source values are as reported, not independently verified against county records. These medians describe the sales in this dataset, not all homes in each city.</p>
     <p><a href="data/college_town_home_sales.csv">Original CSV data</a> · <a href="docs/data_description_sheet.md">Data description and limitations</a></p>
   </main>
@@ -330,6 +333,7 @@ QUESTIONS
 </body>
 </html>
 '''
+page = page.replace('EXPLORE', (ROOT / 'scripts/explore.html').read_text(encoding='utf-8').rstrip())
 page = page.replace('QUESTIONS', questions)
 page = page.replace('ANSWER', answer)
 page = page.replace('INCLUDED', f'{included:,}').replace('CITIES', str(len(groups))).replace('EXCLUDED', f'{excluded:,}').replace('ROWS', '\n'.join(rows))

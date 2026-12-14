@@ -119,7 +119,7 @@ function monthly() {
   chart.innerHTML = `<svg viewBox="0 0 ${narrow ? 340 : 724} 238" role="img" aria-label="${months.map((m,i) => m+' '+totals[i]).join(', ')}">
     <path d="M12 188H${narrow ? 332 : 712} M12 113H${narrow ? 332 : 712} M12 38H${narrow ? 332 : 712}" stroke="#d8e1e5"/>
     <polyline fill="none" stroke="#285b77" stroke-width="3" points="${points.join(' ')}"/>
-    ${points.map(([x,y],i) => `<g font-size="${narrow ? 13 : 16}" text-anchor="middle" fill="${peak && totals[i] === peak ? '#a33c15' : '#173e46'}">
+    ${points.map(([x,y],i) => `<g font-size="${narrow ? 13 : 16}" text-anchor="middle" class="${peak && totals[i] === peak ? "peak" : ""}">
       <circle cx="${x}" cy="${y}" r="5"/>
       <text x="${x}" y="${y-12}" font-weight="bold">${totals[i]}</text>
       <text x="${x}" y="220">${months[i].slice(0,3)}</text></g>`).join("")}

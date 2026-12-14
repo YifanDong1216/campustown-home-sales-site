@@ -2,6 +2,8 @@
 
 const byId = id => document.getElementById(id);
 const count = n => n.toLocaleString("en-US");
+const dollars = new Intl.NumberFormat("en-US", {style:"currency", currency:"USD"});
+const money = n => n == null ? "—" : Number.isInteger(n) ? "$" + count(n) : dollars.format(n);
 const list = new Intl.ListFormat("en-US");
 const rows = [];
 const eligible = [];
@@ -90,7 +92,7 @@ function cityChart(matches, metric, format, title) {
 
 function bedrooms() {
   return cityChart(eligible.filter(r => r.beds === +byId("beds").value),
-    "price", v => "$" + count(v), "Lowest median price");
+    "price", money, "Lowest median price");
 }
 
 function market() {
@@ -112,17 +114,22 @@ function monthly() {
   const peak = Math.max(...totals);
   const busiest = months.filter((m,i) => totals[i] === peak);
   const narrow = matchMedia("(max-width: 620px)").matches;
-  const points = totals.map((n,i) => [narrow ? 16 + 28*i : 32 + 60*i, 188 - 150*n/(peak || 1)]);
+  const points = totals.map((n,i) => [narrow ? 50 + 28*i : 72 + 60*i, 188 - 150*n/(peak || 1)]);
   const chart = document.createElement("div");
   chart.className = "months";
-  chart.tabIndex = 0;
-  chart.innerHTML = `<svg viewBox="0 0 ${narrow ? 340 : 724} 238" role="img" aria-label="${months.map((m,i) => m+' '+totals[i]).join(', ')}">
-    <path d="M12 188H${narrow ? 332 : 712} M12 113H${narrow ? 332 : 712} M12 38H${narrow ? 332 : 712}" stroke="#d8e1e5"/>
+  chart.innerHTML = `<div class="scale-note">${peak ? "Sales · 0 to " + count(peak) : "No recorded sales"}<span>Closing month · ${year}</span></div><svg viewBox="0 0 ${narrow ? 374 : 766} 260" role="img" aria-label="${months.map((m,i) => m+' '+totals[i]).join(', ')}">
+    <g class="ticks" text-anchor="end">
+      ${[...new Set([0, Math.floor(peak/2), peak])].map(n => {
+        const y = 188 - 150*n/(peak || 1);
+        return `<path d="M36 ${y}H${narrow ? 372 : 762}"/><text x="30" y="${y+4}">${count(n)}</text>`;
+      }).join("")}
+    </g>
     <polyline fill="none" stroke="#285b77" stroke-width="3" points="${points.join(' ')}"/>
-    ${points.map(([x,y],i) => `<g font-size="${narrow ? 13 : 16}" text-anchor="middle" class="${peak && totals[i] === peak ? "peak" : ""}">
+    ${points.map(([x,y],i) => `<g data-tip="${months[i]} ${year} · ${count(totals[i])} ${totals[i] === 1 ? "sale" : "sales"}" font-size="${narrow ? 13 : 16}" text-anchor="middle" class="${peak && totals[i] === peak ? "peak" : ""}">
+      <rect x="${x-(narrow ? 14 : 30)}" y="12" width="${narrow ? 28 : 60}" height="240" fill="transparent"/>
       <circle cx="${x}" cy="${y}" r="5"/>
-      <text x="${x}" y="${y-12}" font-weight="bold">${totals[i]}</text>
-      <text x="${x}" y="220">${months[i].slice(0,3)}</text></g>`).join("")}
+      <text x="${x}" y="241" font-weight="bold">${count(totals[i])}</text>
+      <text x="${x}" y="218">${months[i].slice(0,3)}</text></g>`).join("")}
     </svg>`;
   return [peak ? `Busiest in ${city} in ${year} — ${list.format(busiest)} (${peak} ${peak === 1 ? "sale" : "sales"}${busiest.length > 1 ? " each" : ""}).`
     : "No sales recorded for this city and year.", chart];
@@ -141,10 +148,10 @@ function distance() {
   const max = Math.max(...miles);
   const chart = document.createElement("div");
   chart.className = "distance";
-  chart.innerHTML = `Median distance · ${count(miles.length)} with recorded distances
+  chart.innerHTML = `<strong>${count(value)} mi</strong> · ${count(miles.length)} ${miles.length === 1 ? "sale" : "sales"} with recorded distance
     <div class="track"><i style="width:${100*value/(max || 1)}%"></i></div>
-    <small><span>0 mi</span><span>Farthest match · ${max} mi</span></small>`;
-  return [`${summary} at ${campus}. Median distance to campus is ${count(value)} miles.`, chart];
+    <small><span>0 mi</span><span>Farthest match · ${count(max)} mi</span></small>`;
+  return [`${summary} at ${campus}. Median distance to campus is ${count(value)} ${value === 1 ? "mile" : "miles"}.`, chart];
 }
 
 function options(id, values, selected) {
@@ -157,10 +164,19 @@ function connect(id, compute) {
   const answer = document.createElement("p");
   answer.setAttribute("role", "status");
   const plot = document.createElement("div");
-  section.append(answer, plot);
+  const heading = document.createElement("h3");
+  heading.className = "chart-title";
+  heading.textContent = {
+    q7: "Median sale price (USD) and sales by city",
+    q8: "Median time on market (days) and sales by city",
+    q9: "Number of sales by closing month",
+    q10: "Median distance to campus (miles)"
+  }[id];
+  section.append(answer, heading, plot);
   function update() {
     const [text, chart] = compute();
     answer.textContent = text;
+    heading.hidden = !chart;
     plot.replaceChildren(chart || "");
   }
   section.querySelector("fieldset").disabled = false;
@@ -169,10 +185,31 @@ function connect(id, compute) {
   update();
 }
 
+// Keep full CSV values for filtering and shared URLs, even in narrow controls.
+function fitCampusLabels(select) {
+  const compact = {
+    "The University of North Carolina at Chapel Hill": "UNC–Chapel Hill",
+    "University of Illinois Urbana-Champaign": "Illinois Urbana-Champaign",
+    "The Pennsylvania State University": "Penn State",
+    "University of California, Davis": "UC Davis",
+    "University of Wisconsin-Madison": "UW–Madison"
+  };
+  const observer = new ResizeObserver(() => {
+    for (const option of select.options) {
+      if (Object.hasOwn(compact, option.value)) {
+        const label = select.clientWidth < 430 ? compact[option.value] : option.value;
+        if (option.text !== label) option.text = label;
+      }
+    }
+  });
+  observer.observe(select);
+}
+
 async function start() {
   const response = await fetch("data/college_town_home_sales.csv");
   if (!response.ok) throw Error(response.status);
   loadRows(await response.text());
+  if (!eligible.length) throw Error("No eligible sales in the CSV");
   const unique = key => [...new Set(rows.map(r => r[key]))].sort();
   cities = unique("city");
   const beds = Array.from({length: Math.max(...unique("beds"))}, (_, i) => i + 1);
@@ -186,11 +223,14 @@ async function start() {
   connect("q9", monthly);
   connect("q10", distance);
   setupDashboard();
+  fitCampusLabels(byId("place"));
+  fitCampusLabels(byId("campus"));
   byId("loading").remove();
 }
 
 start().catch(error => {
   console.error(error);
-  if (byId("loadDash")) byId("loadDash").textContent = "Unable to load sales. Try reloading.";
-  byId("loading").textContent = "Unable to load sales. Reload the page to try again.";
+  for (const status of document.querySelectorAll("#loadDash, #loading")) {
+    status.textContent = "Home sales could not load. Reload the page to try again.";
+  }
 });

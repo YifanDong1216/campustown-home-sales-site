@@ -9,12 +9,12 @@
     <section id="dashboard">
       <div class="mast">
         <h2>Explore</h2>
-        <button id="reset" type="button">Reset filters</button>
-        <button id="copy" type="button">Copy link</button>
+        <button id="reset" disabled type="button">Reset filters</button>
+        <button id="copy" disabled type="button">Copy link</button>
       </div>
       <p>Combine filters for sales from $10,000 to $5,000,000. These settings affect only Explore.</p>
       <noscript>Enable JavaScript to filter sales.</noscript>
-      <p id="loadDash" role="status">Loading sales…</p>
+      <p id="loadDash" role="status">Loading home sales…</p>
       <fieldset id="filters" disabled aria-label="Explore filters">
         <label class="wide">City or campus area<select id="place"><option value="">All locations</option></select><span class="selection" hidden></span></label>
         <label>Sale year<select id="sold"><option value="">Any</option></select></label>
@@ -36,20 +36,20 @@
         <div>Sales<strong id="salesStat">—</strong></div>
       </div>
       <p id="notice" role="status"></p>
-      <h3>Sales by location</h3>
+      <h3>City locations on the map</h3>
       <p>Choose a city on the map. Lines connect nearby cities’ labels to their locations.</p>
       <div id="atlas" role="group" aria-label="City map"><svg aria-hidden="true"></svg></div>
       <p id="mapLabel" aria-live="polite"></p>
-      <h3>Sales by closing year</h3>
+      <h3>Number of sales by closing year</h3>
       <div id="annual"></div>
-      <h3>Compare two cities</h3>
+      <h3>Compare two cities by median price and sales count</h3>
       <p>Both cities use the filters above except city or campus area.</p>
       <div class="stats">
-        <div><label>City A<select id="first"></select><span class="selection" hidden></span></label><output id="firstResult"></output></div>
-        <div><label>City B<select id="second"></select><span class="selection" hidden></span></label><output id="secondResult"></output></div>
+        <div><label>City A<select id="first" disabled></select><span class="selection" hidden></span></label><output id="firstResult"></output></div>
+        <div><label>City B<select id="second" disabled></select><span class="selection" hidden></span></label><output id="secondResult"></output></div>
       </div>
       <table id="results">
-        <caption>Matching cities · Select a header to sort</caption>
+        <caption>Median sale price (USD) and sales by city · Select a column to sort</caption>
         <thead>
           <tr>
             <th scope="col">

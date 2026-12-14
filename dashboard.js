@@ -24,7 +24,7 @@ function buildMap(cities, rows, place, update) {
     const lon = median(records.map(r => r.lon));
     const button = document.createElement("button");
     button.type = "button";
-    button.title = city;
+    button.dataset.tip = city;
     button.dataset.lat = lat;
     button.dataset.lon = lon;
     button.setAttribute("aria-label", city);
@@ -76,7 +76,6 @@ function setupDashboard() {
   const place = byId("place"), filters = byId("filters");
   const fields = [...document.querySelectorAll("#dashboard select, #filters input:not([type=range])")];
   const headers = [...document.querySelectorAll("#results button")];
-  const money = n => n == null ? "—" : "$" + count(n);
   const data = new URLSearchParams(location.search);
   const maxArea = Math.max(...eligible.map(r => r.area));
   for (const id of ["small","large","lower","upper"]) byId(id).max = maxArea;
@@ -156,15 +155,15 @@ function setupDashboard() {
     byId("mapLabel").textContent = f.place || "All locations";
     for (const id of ["place","first","second"]) {
       const field = byId(id);
-      field.title = field.selectedOptions[0].text;
+      const label = field.value || field.selectedOptions[0].text;
       const note = field.nextElementSibling;
-      note.textContent = field.title;
-      note.hidden = !field.value || field.title.length * 9 < field.clientWidth - 28;
+      note.textContent = label;
+      note.hidden = !field.value || label.length * 9 < field.clientWidth - 28;
     }
     for (const pin of pins) pin.button.setAttribute("aria-pressed", pin.city === f.place);
     for (const id of ["first","second"]) {
       const values = base.filter(r => r.city === f[id]).map(r => r.price);
-      byId(id+"Result").textContent = `${money(median(values))} · ${count(values.length)} ${values.length === 1 ? "sale" : "sales"}`;
+      byId(id+"Result").textContent = !values.length ? "No matching sales" : `${money(median(values))} · ${count(values.length)} ${values.length === 1 ? "sale" : "sales"}`;
     }
     const years = new Map(), groups = new Map();
     for (const r of matches) {
@@ -175,7 +174,7 @@ function setupDashboard() {
     }
     const peak = Math.max(...years.values());
     byId("annual").innerHTML = [...years].sort().map(([year,n]) =>
-      `<div>${year}<span class="track"><i style="width:${100*n/peak}%"></i></span><b>${count(n)}</b></div>`
+      `<div data-tip="${year} · ${count(n)} ${n === 1 ? "sale" : "sales"}">${year}<span class="track"><i style="width:${100*n/peak}%"></i></span><b>${count(n)}</b></div>`
     ).join("") || "No matching sales";
     const stats = [...groups].map(([city, values]) => ({city, median:median(values), sales:values.length}));
     stats.sort((a,b) => direction * (sort === "city" ? a.city.localeCompare(b.city) : a[sort]-b[sort]));
@@ -225,6 +224,7 @@ function setupDashboard() {
     }
     setTimeout(() => byId("copy").textContent = "Copy link",2000);
   };
+  for (const id of ["first","second","reset","copy"]) byId(id).disabled = false;
   filters.disabled = false;
   byId("loadDash").remove();
   sync();

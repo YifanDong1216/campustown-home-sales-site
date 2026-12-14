@@ -133,6 +133,7 @@ questions = f"""
 {''.join(answers)}
       <p>All {total:,} sales are included. The gap is (mean − median) ÷ median × 100.
       Prices are shown to the cent when needed. All bars start at zero and share one dollar scale.</p>
+      <h3 class="chart-title">Mean and median sale prices by city (USD) · Gap (%)</h3>
       <ol class="pairs">{''.join(comparisons)}
       </ol>
     </section>
@@ -141,8 +142,9 @@ questions = f"""
       <h2>How does the price range change the rankings?</h2>
       <p>Rank 1 has the highest mean sale price. Keeping only sales from $10,000 through $5,000,000 inclusive changed {len(moves)} of the {len(before)} city rankings.</p>
       <ul>{''.join(moves)}</ul>
+      <h3 class="chart-title">City rank by mean sale price · 1 is highest</h3>
       <div class="slope">
-        <strong>All sales<br/>{total:,} rows</strong><span></span><strong>In range<br/>{included:,} rows</strong>
+        <strong>All prices<br/>{total:,} sales</strong><span></span><strong>Filtered<br/>{included:,} sales</strong>
         <div>{''.join(left)}</div>
         <svg style="height:{3 * len(before)}em" aria-hidden="true" viewBox="0 0 100 {len(before)}" preserveAspectRatio="none">{''.join(lines)}</svg>
         <div>{''.join(item for rank, item in sorted(right))}</div>
@@ -213,8 +215,9 @@ questions += f"""
       <p><strong>Declines</strong> · {' and '.join(map(change_text, declines))}.</p>
       <p>Q4–Q6 group sales by university and include prices from $10,000 to $5,000,000 inclusive.
       The closing date places {year_counts[0]:,} sales in 2024 and {year_counts[1]:,} in 2025.
-      Each bar shows the change relative to the 2024 median. Declines extend left of zero.</p>
-      {campus_chart(changes, signed, leaders4, year_labels)}
+      The prices below each campus show the 2024 and 2025 medians in USD. Each bar shows the change relative to 2024. Declines extend left of zero.</p>
+      <h3 class="chart-title">Median price change by campus (%) · 2024 to 2025</h3>
+      {campus_chart(changes, lambda v: f'{float(v):+.2f}%', leaders4, year_labels)}
     </section>
     <section id="q5">
       <p class="eyebrow">Q5</p>
@@ -223,6 +226,7 @@ questions += f"""
       <p><strong>Slowest at {max(durations.values()):g} days</strong> · {names(slow)}.</p>
       <p>Median days from listing to contract for {sum(map(len, market.values())):,} sales with both dates.
       Missing dates vary by campus, so these medians describe only sales with recorded dates.</p>
+      <h3 class="chart-title">Median time from listing to contract by campus (days)</h3>
       {campus_chart(durations, lambda v: f'{v:g} days', fast + slow, ascending=True)}
     </section>
     <section id="q6">
@@ -232,7 +236,8 @@ questions += f"""
       <p><strong>Lowest</strong> · {names(low)} ({float(min(rates.values())):.6f}%).</p>
       <p>For {tax_count:,} sales, annual tax was positive and strictly below 10% of the sale price.
       Each percentage divides total annual tax by total sale price for those same sales in the campus area.</p>
-      {campus_chart(rates, lambda v: f'{float(v):.6f}%', high + low)}
+      <h3 class="chart-title">Annual tax as a share of total sale price by campus (%)</h3>
+      {campus_chart(rates, lambda v: f'{float(v):.2f}%', high + low)}
     </section>
 """
 
@@ -269,12 +274,13 @@ page = '''<!DOCTYPE html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>College-town home sales by city and campus</title>
+  <title>College-town home sales | Explore cities and campuses</title>
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="explore.css">
   <link rel="stylesheet" href="dashboard.css">
+  <script defer src="chart-tips.js"></script>
   <script defer src="dashboard.js"></script>
   <script defer src="explore.js"></script>
 </head>

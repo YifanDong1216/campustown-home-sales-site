@@ -271,77 +271,8 @@ page = '''<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>College-town home sales by city and campus</title>
   <link rel="icon" href="data:,">
-  <style>
-    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172e3c; background: #f4f7f8; }
-    body { max-width: 54rem; margin: auto; padding: 2rem 1rem; line-height: 1.6; }
-    h1 { line-height: 1.2; font-size: clamp(1.8rem, 5vw, 2.7rem); }
-    .eyebrow { color: #38665d; font-weight: 700; }
-    table { width: 100%; border-collapse: collapse; background: white; margin: 2rem 0; font-variant-numeric: tabular-nums; }
-    caption { text-align: left; font-weight: 700; margin-bottom: .6rem; }
-    th, td { padding: .7rem .6rem; border-bottom: 1px solid #d8e1e5; text-align: right; }
-    th:first-child { text-align: left; }
-    thead { background: #173e46; color: white; }
-    tbody th { font-weight: 500; }
-    tbody tr:nth-child(even) { background: #f0f5f5; }
-    td:first-of-type { width: 55%; }
-    .bar { display: block; height: .65rem; background: #568294; border-radius: 0 .2rem .2rem 0; }
-    tbody tr.leader { background: #def3e9; color: #074e40; font-weight: 700; }
-    .leader th { font-weight: inherit; }
-    .leader .bar { background: #00735a; }
-    @media (max-width: 40rem) {
-      table { font-size: .875rem; }
-      th, td { padding: .55rem .25rem; }
-      td:first-of-type { width: 42%; }
-    }
-    a { color: #185e70; }
-    footer { margin-top: 2rem; font-size: .875rem; color: #435a66; }
-    section { margin-top: 3rem; border-top: 2px solid #b6cace; }
-    section h2 { margin-top: 0; line-height: 1.25; }
-    summary { color: #185e70; cursor: pointer; }
-    .pairs, .slope { background: white; padding: .6rem; font-variant-numeric: tabular-nums; }
-    .pairs li { display: grid; grid-template-columns: 4em 1fr 12ch; align-items: center; gap: .15rem .6rem; padding: .7rem; border-bottom: 1px solid #d8e1e5; }
-    .pairs strong { grid-column: span 2; }
-    .pairs b, .pairs span:nth-of-type(3n) { text-align: right; }
-    .winner { background: #def3e9; }
-    .track { background: #edf2f4; }
-    .track i { display: block; height: .65rem; background: #285b77; }
-    .track .median { background: #00816f; }
-    .slope { display: grid; grid-template-columns: 38% 24% 38%; align-items: center; }
-    .slope > :nth-child(3n+1) { text-align: right; }
-    .slope > div div { display: flex; align-items: center; gap: .4rem; height: 3em; line-height: 1.15; overflow-wrap: anywhere; }
-    .slope > div:first-of-type div { justify-content: flex-end; }
-    .slope b { min-width: 2ch; margin: 0 .3em; }
-    .slope svg { width: 100%; stroke: #b6cace; stroke-width: 2; }
-    .up, .down { font-weight: bold; stroke: currentColor; stroke-width: 3; }
-    .up { color: #00735a; }
-    .down { color: #aa4219; }
-    @media (max-width: 40rem) {
-      .pairs, .slope { font-size: .8rem; padding: .2rem; }
-      .pairs li { padding: .5rem .2rem; }
-      .slope { grid-template-columns: 42% 16% 42%; }
-    }
-    .campus { padding: 0; background: white; font-variant-numeric: tabular-nums; }
-    .campus li { display: grid; grid-template-columns: 40% 1fr 12ch; gap: .8rem; align-items: center; padding: .7rem; border-bottom: 1px solid #d8e1e5; line-height: 1.3; }
-    .campus small { display: block; color: #435a66; margin-top: .2rem; }
-    .campus b { text-align: right; }
-    .campus .focus { color: #00624e; background: #e5f6ef; }
-    .campus .loss { color: #a33c15; background: #fff2eb; }
-    .axis { position: relative; height: .8rem; background: #dee8ed; }
-    .axis i { position: absolute; height: 100%; background: #568294; }
-    .focus i, .loss i { background: currentColor; }
-    .axis::after { content: ""; position: absolute; left: var(--zero); inset-block: -.18rem; border-left: 1px solid #172e3c; }
-    @media (max-width: 42rem) {
-      .campus li { grid-template-columns: 1fr auto; font-size: .875rem; gap: .5rem; }
-      .axis { grid-area: 2 / 1 / 3 / 3; }
-    }
-    #insights h3 { color: #185e70; margin-top: 1.6rem; }
-    #insights table { max-width: 38rem; margin: 1.4rem 0; }
-    #insights td { width: auto; }
-    #insights td:last-child { background: #def3e9; font-weight: 600; }
-    @media (max-width: 24rem) {
-      #insights table { font-size: .78rem; }
-    }
-  </style>
+  <link rel="preload" href="assets/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="explore.css">
   <link rel="stylesheet" href="dashboard.css">
   <script defer src="dashboard.js"></script>

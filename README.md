@@ -65,3 +65,7 @@ The generator inserts `scripts/explore.html` below Q6. GitHub Pages serves `expl
 The same generator inserts `scripts/dashboard.html` and `scripts/methods.html`. The static site serves `dashboard.js` and `dashboard.css` directly. Explore shares the CSV download with Q7–Q10, keeps its own URL parameters, and applies the Q1 price range. The two-city comparison ignores only location. Living area blanks are included at the full range. Garage blanks map to Unknown.
 
 The local state outlines in `assets/states.svg` are adapted from [US Atlas states-10m](https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json) under the included ISC license. The coordinate transform maps longitude to (longitude + 126) × 14 and latitude to (51 − latitude) × 17 in an 868 × 459 view. City coordinates are medians of the original CSV columns.
+
+## Typography and color
+
+The generator links `site.css` for shared type, spacing and light/dark colors. Inter’s Latin variable fonts (normal and italic) are hosted in `assets/inter/` with the [SIL Open Font License 1.1](assets/inter/OFL.txt). The files come from [Fontsource Inter](https://fontsource.org/fonts/inter).

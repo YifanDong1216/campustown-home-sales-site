@@ -59,3 +59,9 @@ Q4–Q6 group the same price range as Q1 by university. Q4 uses closing years fo
 ## Interactive questions
 
 The generator inserts `scripts/explore.html` below Q6. GitHub Pages serves `explore.css` and `explore.js` directly. The browser loads the original CSV once and updates only the question whose controls changed. Q7, Q8 and Q10 use the inclusive Q1 range. Q9 includes all dated sales. Q10 counts matching sales even when distance is missing and calculates its median using recorded distances only.
+
+## Explore dashboard
+
+The same generator inserts `scripts/dashboard.html` and `scripts/methods.html`. The static site serves `dashboard.js` and `dashboard.css` directly. Explore shares the CSV download with Q7–Q10, keeps its own URL parameters, and applies the Q1 price range. The two-city comparison ignores only location. Living area blanks are included at the full range. Garage blanks map to Unknown.
+
+The local state outlines in `assets/states.svg` are adapted from [US Atlas states-10m](https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json) under the included ISC license. The coordinate transform maps longitude to (longitude + 126) × 14 and latitude to (51 − latitude) × 17 in an 868 × 459 view. City coordinates are medians of the original CSV columns.

@@ -38,6 +38,10 @@ function loadRows(csv) {
     const get = name => fields[index[name]];
     const row = {
       city: get("city") + ", " + get("state"),
+      garage: garageLabel(get("has_garage")),
+      area: get("living_area_sqft") === "" ? null : Number(get("living_area_sqft")),
+      lat: Number(get("latitude")),
+      lon: Number(get("longitude")),
       price: Number(get("sale_price")),
       beds: Number(get("beds")),
       campus: get("university"),
@@ -107,14 +111,15 @@ function monthly() {
   }
   const peak = Math.max(...totals);
   const busiest = months.filter((m,i) => totals[i] === peak);
-  const points = totals.map((n,i) => [32 + 60*i, 188 - 150*n/(peak || 1)]);
+  const narrow = matchMedia("(max-width: 620px)").matches;
+  const points = totals.map((n,i) => [narrow ? 16 + 28*i : 32 + 60*i, 188 - 150*n/(peak || 1)]);
   const chart = document.createElement("div");
   chart.className = "months";
   chart.tabIndex = 0;
-  chart.innerHTML = `<svg viewBox="0 0 724 238" role="img" aria-label="${months.map((m,i) => m+' '+totals[i]).join(', ')}">
-    <path d="M12 188H712 M12 113H712 M12 38H712" stroke="#d8e1e5"/>
+  chart.innerHTML = `<svg viewBox="0 0 ${narrow ? 340 : 724} 238" role="img" aria-label="${months.map((m,i) => m+' '+totals[i]).join(', ')}">
+    <path d="M12 188H${narrow ? 332 : 712} M12 113H${narrow ? 332 : 712} M12 38H${narrow ? 332 : 712}" stroke="#d8e1e5"/>
     <polyline fill="none" stroke="#285b77" stroke-width="3" points="${points.join(' ')}"/>
-    ${points.map(([x,y],i) => `<g text-anchor="middle" fill="${peak && totals[i] === peak ? '#a33c15' : '#173e46'}">
+    ${points.map(([x,y],i) => `<g font-size="${narrow ? 13 : 16}" text-anchor="middle" fill="${peak && totals[i] === peak ? '#a33c15' : '#173e46'}">
       <circle cx="${x}" cy="${y}" r="5"/>
       <text x="${x}" y="${y-12}" font-weight="bold">${totals[i]}</text>
       <text x="${x}" y="220">${months[i].slice(0,3)}</text></g>`).join("")}
@@ -160,6 +165,7 @@ function connect(id, compute) {
   }
   section.querySelector("fieldset").disabled = false;
   section.addEventListener("input", update);
+  if (id === "q9") matchMedia("(max-width: 620px)").addEventListener("change", update);
   update();
 }
 
@@ -179,10 +185,12 @@ async function start() {
   connect("q8", market);
   connect("q9", monthly);
   connect("q10", distance);
+  setupDashboard();
   byId("loading").remove();
 }
 
 start().catch(error => {
   console.error(error);
+  if (byId("loadDash")) byId("loadDash").textContent = "Unable to load sales. Try reloading.";
   byId("loading").textContent = "Unable to load sales. Reload the page to try again.";
 });

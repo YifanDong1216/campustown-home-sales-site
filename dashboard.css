@@ -2,22 +2,21 @@
 .mast :is(h1,h2) { margin:0 auto 0 0; }
 nav { border-radius:.6rem; gap:.65rem 1rem; }
 nav a { font-weight:600; text-underline-offset:.25rem; }
-button { font:inherit; cursor:pointer; border:1px solid var(--line); background:var(--paper); color:var(--accent); border-radius:.45rem; padding:.45rem .75rem; font-weight:650; }
-button:hover { background:var(--soft); }
+button { font:inherit; cursor:pointer; border:1px solid var(--border); background:var(--paper); color:var(--accent); border-radius:.5rem; padding:.45rem .75rem; font-weight:650; }
+button:hover { background:var(--plot); border-color:var(--accent); }
 :focus-visible { outline:3px solid var(--ring); outline-offset:2px; }
 #dashboard h3+p { margin-top:0; }
 #dashboard label { font-size:.9rem; font-weight:600; min-width:0; }
 #filters { border:0; border-radius:.8rem; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:.8rem; background:var(--soft); padding:1rem; margin:0; min-width:0; }
 #filters label { grid-column:span 2; }
 #filters label.wide { grid-column:span 2; }
-#dashboard :is(input[type=number],select) { box-sizing:border-box; display:block; width:100%; min-width:0; padding:.55rem .4rem; font:inherit; font-size:1rem; background:var(--paper); color:var(--ink); border:1px solid var(--border); border-radius:.35rem; margin-top:.25rem; }
 #size { grid-column:1/-1; display:grid; grid-template-columns:7rem 1fr 7rem; align-items:end; gap:1rem; }
 #filters #size label { grid-column:auto; }
 .handles { position:relative; height:2.75rem; }
 .handles::before { content:""; position:absolute; inset:calc(50% - 3px) 0; background:linear-gradient(to right,var(--line) var(--lo),var(--accent) var(--lo) var(--hi),var(--line) var(--hi)); border-radius:5px; }
 .handles input { appearance:none; width:100%; position:absolute; inset:0; background:none; margin:0; pointer-events:none; }
-.handles input::-webkit-slider-thumb { appearance:none; height:22px; width:22px; border-radius:50%; background:var(--accent); border:2px solid var(--paper); pointer-events:auto; cursor:grab; }
-.handles input::-moz-range-thumb { height:20px; width:20px; border-radius:50%; background:var(--accent); border:2px solid var(--paper); pointer-events:auto; cursor:grab; }
+.handles input::-webkit-slider-thumb { appearance:none; height:26px; width:26px; border-radius:50%; background:var(--accent); border:2px solid var(--paper); pointer-events:auto; cursor:grab; }
+.handles input::-moz-range-thumb { height:22px; width:22px; border-radius:50%; background:var(--accent); border:2px solid var(--paper); pointer-events:auto; cursor:grab; }
 .stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; margin-top:1rem; }
 .stats>div,#annual { background:var(--paper); border:1px solid var(--line); border-radius:.7rem; padding:.9rem 1rem; }
 .stats strong,.stats output { display:block; font-size:clamp(1.1rem,4vw,2rem); color:var(--accent); font-weight:750; font-variant-numeric:tabular-nums; }
@@ -33,10 +32,6 @@ button:hover { background:var(--soft); }
 #results { margin:1.4rem 0; }
 #results td:first-child { width:auto; text-align:left; }
 #results td:nth-child(2) { background:linear-gradient(to right,var(--plot) var(--share),transparent var(--share)); font-weight:650; }
-#results button { border:0; background:transparent; color:var(--inverse); padding:.25rem 0; }
-[aria-sort=ascending] button:after { content:" ↑"; }
-[aria-sort=descending] button:after { content:" ↓"; }
-[aria-sort=none] button:after { content:" ↕"; }
 @media(max-width:42rem) {
   #filters { grid-template-columns:repeat(2,minmax(0,1fr)); padding:.65rem; }
   #filters label { grid-column:span 1; }
@@ -45,7 +40,6 @@ button:hover { background:var(--soft); }
   .stats>div { padding:.6rem; }
   .stats { gap:.4rem; }
   .mast h1 { font-size:1.65rem; }
-  #dashboard .stats select { font-size:.86rem; }
   #results { font-size:.8rem; }
   #results td:nth-child(2) { white-space:nowrap; }
   .campus li,#explore .campus li { overflow-wrap:anywhere; }
@@ -59,7 +53,6 @@ button:hover { background:var(--soft); }
 #dashboard .selection:not([hidden]) { display:block; margin-top:.35rem; font-size:.86rem; }
 @media(max-width:35rem) {
   #dashboard .stats output { font-size:.95rem; }
-  #dashboard .stats select { padding-inline:.1rem; }
   #explore .campus li { grid-template-columns:minmax(0,1fr) auto auto; }
   #explore .campus small { font-size:.75rem; }
   #q1 td:first-of-type { width:36%; }
@@ -74,9 +67,71 @@ nav a:is(:hover,:focus-visible) { text-decoration: underline; }
 #dashboard h3 { margin: 2rem 0 .4rem; }
 #filters, #explore fieldset { padding: var(--space); border-radius: .65rem; gap: 1rem; }
 #dashboard label, #explore label { color: var(--muted); font-size: .875rem; font-weight: 630; }
-#dashboard :is(input[type=number],select), #explore :is(input,select) {
+/* Keep the native select and number controls, including their keyboard behavior. */
+.mast button, #mapKey button { min-height: 2.875rem; }
+:is(#dashboard, #explore) :is(input[type=number], select) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.875rem;
+  margin-top: .375rem;
+  padding: .625rem .7rem;
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  background: var(--paper);
+  color: var(--ink);
   font: 500 1rem/1.35 Inter, system-ui, sans-serif;
-  padding: .65rem; border-radius: .4rem; min-height: 2.8rem;
+  font-variant-numeric: tabular-nums;
+}
+select:enabled { cursor: pointer; }
+:is(#dashboard, #explore) :is(input[type=number], select):enabled:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+:is(#dashboard, #explore) label:focus-within { color: var(--accent); }
+.handles input:hover { --halo: 0 0 0 5px color-mix(in srgb, var(--accent) 25%, transparent); }
+.handles input:focus-visible {
+  outline: none;
+  --halo: 0 0 0 3px var(--ring);
+}
+.handles input::-webkit-slider-thumb { box-shadow: var(--halo, none); }
+.handles input::-moz-range-thumb { box-shadow: var(--halo, none); }
+.handles input:focus-visible::-webkit-slider-thumb { outline: 2px solid transparent; }
+.handles input:focus-visible::-moz-range-thumb { outline: 2px solid transparent; }
+#results thead th { padding: .25rem; }
+#results button {
+  width: 100%;
+  min-height: 2.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .35rem;
+  padding: .45rem .55rem;
+  border: 0;
+  background: transparent;
+  color: var(--inverse);
+  line-height: 1.25;
+}
+#results th:first-child button { justify-content: flex-start; }
+#results svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#results th:is([aria-sort=ascending], [aria-sort=descending]) button {
+  background: var(--plot);
+  color: var(--accent);
+  font-weight: 780;
+}
+[aria-sort=ascending] .fall, [aria-sort=descending] .rise { display: none; }
+[aria-sort=ascending] .rise { transform: translateY(4px); }
+[aria-sort=descending] .fall { transform: translateY(-4px); }
+#results button:hover { box-shadow: inset 0 0 0 2px currentColor; }
+#results button:focus-visible { outline-offset: -3px; }
+#atlas button:focus-visible { z-index: 3; }
+@media(max-width: 36rem) {
+  #results button { padding: .35rem .15rem; gap: .15rem; }
+  #results thead th { padding: .2rem; }
+  #dashboard .stats:has(select) { grid-template-columns: 1fr; }
+  :is(#dashboard, #explore) :is(input[type=number], select) { padding-inline: .375rem; }
+  #filters label:has(#garage) { grid-column: 1 / -1; }
 }
 #copy { background: var(--accent); color: var(--paper); border-color: var(--accent); }
 #copy:hover { filter: brightness(.93); }
@@ -91,11 +146,9 @@ nav a:is(:hover,:focus-visible) { text-decoration: underline; }
   #filters label { grid-column:span 1; }
   #filters label.wide { grid-column:span 2; }
   #filters, #explore fieldset { padding:.75rem; gap:.65rem; }
-  #dashboard :is(input[type=number],select) { padding:.4rem; }
   .stats { gap:.6rem; }
   .stats>div { padding:.65rem; }
   nav { display:grid; grid-template-columns:1fr 1fr; gap:.6rem; padding:.9rem; }
   nav a { font-size:.82rem; }
   #dashboard .mast h2 { width:100%; }
-  #dashboard .stats select { font-size:.8rem; }
 }

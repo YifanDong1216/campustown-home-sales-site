@@ -3,7 +3,6 @@ nav { background:var(--deep); justify-content:space-between; }
 nav a { color:var(--inverse); }
 #explore label { flex:1 1 11rem; min-width:0; font-weight:600; }
 #explore label:has(#campus) { flex-basis:100%; }
-#explore :is(select,input) { display:block; width:100%; margin-top:.3rem; box-sizing:border-box; padding:.6rem; border:1px solid var(--border); border-radius:.3rem; background:var(--paper); color:var(--ink); font:inherit; }
 #explore [role=status] { font-weight:700; color:var(--accent); }
 #explore .campus { --zero:0%; }
 #explore .campus li { padding:.45rem .7rem; grid-template-columns: 2fr 3fr 11ch 10ch; }

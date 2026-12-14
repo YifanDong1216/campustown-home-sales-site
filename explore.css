@@ -8,8 +8,8 @@ nav a { color:white; }
 #explore .campus { --zero:0%; }
 #explore .campus li { padding:.45rem .7rem; grid-template-columns: 2fr 3fr 11ch 10ch; }
 #explore .campus small { text-align:right; }
-.months { overflow:auto; background:white; }
-.months svg { display:block; width:100%; min-width:620px; }
+.months { background:white; }
+.months svg { display:block; width:100%; }
 .distance { padding:1rem; background:white; }
 .distance .track { height:1rem; position:relative; margin:.6rem 0; }
 .distance .track i { height:100%; background:#00735a; }

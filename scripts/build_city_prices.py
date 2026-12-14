@@ -343,12 +343,16 @@ page = '''<!DOCTYPE html>
     }
   </style>
   <link rel="stylesheet" href="explore.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <script defer src="dashboard.js"></script>
   <script defer src="explore.js"></script>
 </head>
 <body>
   <main>
+DASHBOARD
+    <section id="q1">
     <p class="eyebrow">College-town home sales · Q1</p>
-    <h1>Which city had the highest median sale price?</h1>
+    <h2>Which city had the highest median sale price?</h2>
     <p><strong>ANSWER</strong></p>
     <p>Q1 includes INCLUDED sales across CITIES cities and towns, priced from $10,000 to $5,000,000 inclusive. Visitor filters do not affect Q1–Q6.</p>
     <table>
@@ -361,9 +365,11 @@ ROWS
     <h2>How Q1 medians are calculated</h2>
     <p>The source includes implausible prices. We excluded EXCLUDED sales outside the stated range.</p>
     <p>Each city and state is calculated separately. The median is the middle sale price when prices are sorted; for an even number of sales, it is the average of the two middle prices. Every qualifying sale row is kept, including repeated street addresses that may represent separate units or sales. No filters are applied to dates or property type.</p>
+    </section>
 QUESTIONS
 EXPLORE
 INSIGHTS
+METHODS
     <p>Source values are as reported, not independently verified against county records. These medians describe the sales in this dataset, not all homes in each city.</p>
     <p><a href="data/college_town_home_sales.csv">Original CSV data</a> · <a href="docs/data_description_sheet.md">Data description and limitations</a></p>
   </main>
@@ -373,6 +379,8 @@ INSIGHTS
 </body>
 </html>
 '''
+for template in ('dashboard', 'methods'):
+    page = page.replace(template.upper(), (ROOT / f'scripts/{template}.html').read_text(encoding='utf-8').rstrip())
 page = page.replace('INSIGHTS', insights.strip('\n'))
 page = page.replace('EXPLORE', (ROOT / 'scripts/explore.html').read_text(encoding='utf-8').rstrip())
 page = page.replace('QUESTIONS', questions)

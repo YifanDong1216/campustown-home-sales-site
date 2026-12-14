@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>College-town home sales by city and campus</title>
+  <title>College-town home sales | Explore cities and campuses</title>
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="explore.css">
   <link rel="stylesheet" href="dashboard.css">
+  <script defer src="chart-tips.js"></script>
   <script defer src="dashboard.js"></script>
   <script defer src="explore.js"></script>
 </head>
@@ -25,12 +26,12 @@
     <section id="dashboard">
       <div class="mast">
         <h2>Explore</h2>
-        <button id="reset" type="button">Reset filters</button>
-        <button id="copy" type="button">Copy link</button>
+        <button id="reset" disabled type="button">Reset filters</button>
+        <button id="copy" disabled type="button">Copy link</button>
       </div>
       <p>Combine filters for sales from $10,000 to $5,000,000. These settings affect only Explore.</p>
       <noscript>Enable JavaScript to filter sales.</noscript>
-      <p id="loadDash" role="status">Loading sales…</p>
+      <p id="loadDash" role="status">Loading home sales…</p>
       <fieldset id="filters" disabled aria-label="Explore filters">
         <label class="wide">City or campus area<select id="place"><option value="">All locations</option></select><span class="selection" hidden></span></label>
         <label>Sale year<select id="sold"><option value="">Any</option></select></label>
@@ -52,20 +53,20 @@
         <div>Sales<strong id="salesStat">—</strong></div>
       </div>
       <p id="notice" role="status"></p>
-      <h3>Sales by location</h3>
+      <h3>City locations on the map</h3>
       <p>Choose a city on the map. Lines connect nearby cities’ labels to their locations.</p>
       <div id="atlas" role="group" aria-label="City map"><svg aria-hidden="true"></svg></div>
       <p id="mapLabel" aria-live="polite"></p>
-      <h3>Sales by closing year</h3>
+      <h3>Number of sales by closing year</h3>
       <div id="annual"></div>
-      <h3>Compare two cities</h3>
+      <h3>Compare two cities by median price and sales count</h3>
       <p>Both cities use the filters above except city or campus area.</p>
       <div class="stats">
-        <div><label>City A<select id="first"></select><span class="selection" hidden></span></label><output id="firstResult"></output></div>
-        <div><label>City B<select id="second"></select><span class="selection" hidden></span></label><output id="secondResult"></output></div>
+        <div><label>City A<select id="first" disabled></select><span class="selection" hidden></span></label><output id="firstResult"></output></div>
+        <div><label>City B<select id="second" disabled></select><span class="selection" hidden></span></label><output id="secondResult"></output></div>
       </div>
       <table id="results">
-        <caption>Matching cities · Select a header to sort</caption>
+        <caption>Median sale price (USD) and sales by city · Select a column to sort</caption>
         <thead>
           <tr>
             <th scope="col">
@@ -146,6 +147,7 @@
       </details>
       <p>All 35,442 sales are included. The gap is (mean − median) ÷ median × 100.
       Prices are shown to the cent when needed. All bars start at zero and share one dollar scale.</p>
+      <h3 class="chart-title">Mean and median sale prices by city (USD) · Gap (%)</h3>
       <ol class="pairs">
         <li class="winner">
           <strong>Athens, GA</strong><b>+32.80%</b>
@@ -244,8 +246,9 @@
       <h2>How does the price range change the rankings?</h2>
       <p>Rank 1 has the highest mean sale price. Keeping only sales from $10,000 through $5,000,000 inclusive changed 3 of the 18 city rankings.</p>
       <ul><li><strong>Athens, GA</strong> moved down 2 places from rank 9 to 11.</li><li><strong>Madison, WI</strong> moved up 1 place from rank 10 to 9.</li><li><strong>State College, PA</strong> moved up 1 place from rank 11 to 10.</li></ul>
+      <h3 class="chart-title">City rank by mean sale price · 1 is highest</h3>
       <div class="slope">
-        <strong>All sales<br/>35,442 rows</strong><span></span><strong>In range<br/>35,371 rows</strong>
+        <strong>All prices<br/>35,442 sales</strong><span></span><strong>Filtered<br/>35,371 sales</strong>
         <div><div class="same">Davis, CA <b>1</b></div><div class="same">Pittsboro, NC <b>2</b></div><div class="same">Chapel Hill, NC <b>3</b></div><div class="same">Charlottesville, VA <b>4</b></div><div class="same">Middleton, WI <b>5</b></div><div class="same">Ann Arbor, MI <b>6</b></div><div class="same">Carrboro, NC <b>7</b></div><div class="same">Newberry, FL <b>8</b></div><div class="down">Athens, GA <b>9</b></div><div class="up">Madison, WI <b>10</b></div><div class="up">State College, PA <b>11</b></div><div class="same">Savoy, IL <b>12</b></div><div class="same">West Lafayette, IN <b>13</b></div><div class="same">Gainesville, FL <b>14</b></div><div class="same">Iowa City, IA <b>15</b></div><div class="same">Lafayette, IN <b>16</b></div><div class="same">Champaign, IL <b>17</b></div><div class="same">Urbana, IL <b>18</b></div></div>
         <svg style="height:54em" aria-hidden="true" viewBox="0 0 100 18" preserveAspectRatio="none"><line class="same" x1="0" y1="0.5" x2="100" y2="0.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="1.5" x2="100" y2="1.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="2.5" x2="100" y2="2.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="3.5" x2="100" y2="3.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="4.5" x2="100" y2="4.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="5.5" x2="100" y2="5.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="6.5" x2="100" y2="6.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="7.5" x2="100" y2="7.5" vector-effect="non-scaling-stroke"/><line class="down" x1="0" y1="8.5" x2="100" y2="10.5" vector-effect="non-scaling-stroke"/><line class="up" x1="0" y1="9.5" x2="100" y2="8.5" vector-effect="non-scaling-stroke"/><line class="up" x1="0" y1="10.5" x2="100" y2="9.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="11.5" x2="100" y2="11.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="12.5" x2="100" y2="12.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="13.5" x2="100" y2="13.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="14.5" x2="100" y2="14.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="15.5" x2="100" y2="15.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="16.5" x2="100" y2="16.5" vector-effect="non-scaling-stroke"/><line class="same" x1="0" y1="17.5" x2="100" y2="17.5" vector-effect="non-scaling-stroke"/></svg>
         <div><div class="same"><b>1</b> Davis, CA</div><div class="same"><b>2</b> Pittsboro, NC</div><div class="same"><b>3</b> Chapel Hill, NC</div><div class="same"><b>4</b> Charlottesville, VA</div><div class="same"><b>5</b> Middleton, WI</div><div class="same"><b>6</b> Ann Arbor, MI</div><div class="same"><b>7</b> Carrboro, NC</div><div class="same"><b>8</b> Newberry, FL</div><div class="up"><b>9</b> Madison, WI</div><div class="up"><b>10</b> State College, PA</div><div class="down"><b>11</b> Athens, GA</div><div class="same"><b>12</b> Savoy, IL</div><div class="same"><b>13</b> West Lafayette, IN</div><div class="same"><b>14</b> Gainesville, FL</div><div class="same"><b>15</b> Iowa City, IA</div><div class="same"><b>16</b> Lafayette, IN</div><div class="same"><b>17</b> Champaign, IL</div><div class="same"><b>18</b> Urbana, IL</div></div>
@@ -259,62 +262,63 @@
       <p><strong>Declines</strong> · The University of North Carolina at Chapel Hill (-4.630872%, exactly -690/149%) and University of California, Davis (-1.666667%, exactly -5/3%).</p>
       <p>Q4–Q6 group sales by university and include prices from $10,000 to $5,000,000 inclusive.
       The closing date places 11,632 sales in 2024 and 12,278 in 2025.
-      Each bar shows the change relative to the 2024 median. Declines extend left of zero.</p>
+      The prices below each campus show the 2024 and 2025 medians in USD. Each bar shows the change relative to 2024. Declines extend left of zero.</p>
+      <h3 class="chart-title">Median price change by campus (%) · 2024 to 2025</h3>
       <ul class="campus" style="--zero:38.014392%">
         <li class="focus">
           <span>University of Illinois Urbana-Champaign<small>$245,000 → $263,500</small></span>
           <span class="axis" aria-hidden="true"><i style="left:38.014392%;width:61.985608%"></i></span>
-          <b>+7.551020%</b>
+          <b>+7.55%</b>
         </li>
         <li class="">
           <span>University of Virginia<small>$614,923 → $650,000</small></span>
           <span class="axis" aria-hidden="true"><i style="left:38.014392%;width:46.825986%"></i></span>
-          <b>+5.704291%</b>
+          <b>+5.70%</b>
         </li>
         <li class="">
           <span>University of Wisconsin-Madison<small>$430,000 → $450,000</small></span>
           <span class="axis" aria-hidden="true"><i style="left:38.014392%;width:38.180953%"></i></span>
-          <b>+4.651163%</b>
+          <b>+4.65%</b>
         </li>
         <li class="">
           <span>The Pennsylvania State University<small>$425,000 → $439,000</small></span>
           <span class="axis" aria-hidden="true"><i style="left:38.014392%;width:27.041098%"></i></span>
-          <b>+3.294118%</b>
+          <b>+3.29%</b>
         </li>
         <li class="">
           <span>The University of Iowa<small>$345,000 → $355,000</small></span>
           <span class="axis" aria-hidden="true"><i style="left:38.014392%;width:23.793927%"></i></span>
-          <b>+2.898551%</b>
+          <b>+2.90%</b>
         </li>
         <li class="">
           <span>University of Michigan<small>$571,000 → $585,000</small></span>
           <span class="axis" aria-hidden="true"><i style="left:38.014392%;width:20.126912%"></i></span>
-          <b>+2.451839%</b>
+          <b>+2.45%</b>
         </li>
         <li class="">
           <span>Purdue University<small>$301,000 → $307,000</small></span>
           <span class="axis" aria-hidden="true"><i style="left:38.014392%;width:16.363266%"></i></span>
-          <b>+1.993355%</b>
+          <b>+1.99%</b>
         </li>
         <li class="">
           <span>University of Florida<small>$355,000 → $360,000</small></span>
           <span class="axis" aria-hidden="true"><i style="left:38.014392%;width:11.561838%"></i></span>
-          <b>+1.408451%</b>
+          <b>+1.41%</b>
         </li>
         <li class="">
           <span>University of Georgia<small>$370,950 → $374,950</small></span>
           <span class="axis" aria-hidden="true"><i style="left:38.014392%;width:8.851764%"></i></span>
-          <b>+1.078312%</b>
+          <b>+1.08%</b>
         </li>
         <li class="loss">
           <span>University of California, Davis<small>$900,000 → $885,000</small></span>
           <span class="axis" aria-hidden="true"><i style="left:24.332884%;width:13.681508%"></i></span>
-          <b>-1.666667%</b>
+          <b>-1.67%</b>
         </li>
         <li class="loss">
           <span>The University of North Carolina at Chapel Hill<small>$745,000 → $710,500</small></span>
           <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:38.014392%"></i></span>
-          <b>-4.630872%</b>
+          <b>-4.63%</b>
         </li></ul>
     </section>
     <section id="q5">
@@ -324,6 +328,7 @@
       <p><strong>Slowest at 27 days</strong> · University of Georgia.</p>
       <p>Median days from listing to contract for 28,028 sales with both dates.
       Missing dates vary by campus, so these medians describe only sales with recorded dates.</p>
+      <h3 class="chart-title">Median time from listing to contract by campus (days)</h3>
       <ul class="campus" style="--zero:0.000000%">
         <li class="focus">
           <span>University of Illinois Urbana-Champaign</span>
@@ -388,61 +393,62 @@
       <p><strong>Lowest</strong> · Purdue University (0.630094%).</p>
       <p>For 34,683 sales, annual tax was positive and strictly below 10% of the sale price.
       Each percentage divides total annual tax by total sale price for those same sales in the campus area.</p>
+      <h3 class="chart-title">Annual tax as a share of total sale price by campus (%)</h3>
       <ul class="campus" style="--zero:0.000000%">
         <li class="focus">
           <span>University of Illinois Urbana-Champaign</span>
           <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:100.000000%"></i></span>
-          <b>1.929789%</b>
+          <b>1.93%</b>
         </li>
         <li class="">
           <span>University of Michigan</span>
           <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:78.471875%"></i></span>
-          <b>1.514342%</b>
+          <b>1.51%</b>
         </li>
         <li class="">
           <span>University of Wisconsin-Madison</span>
           <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:74.330962%"></i></span>
-          <b>1.434431%</b>
+          <b>1.43%</b>
         </li>
         <li class="">
           <span>The University of Iowa</span>
           <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:70.597541%"></i></span>
-          <b>1.362384%</b>
+          <b>1.36%</b>
         </li>
         <li class="">
           <span>University of Florida</span>
           <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:62.544092%"></i></span>
-          <b>1.206969%</b>
+          <b>1.21%</b>
         </li>
         <li class="">
           <span>University of California, Davis</span>
           <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:57.952010%"></i></span>
-          <b>1.118352%</b>
+          <b>1.12%</b>
         </li>
         <li class="">
           <span>The Pennsylvania State University</span>
           <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:55.640809%"></i></span>
-          <b>1.073750%</b>
+          <b>1.07%</b>
         </li>
         <li class="">
           <span>University of Georgia</span>
           <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:42.838331%"></i></span>
-          <b>0.826690%</b>
+          <b>0.83%</b>
         </li>
         <li class="">
           <span>The University of North Carolina at Chapel Hill</span>
           <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:40.432854%"></i></span>
-          <b>0.780269%</b>
+          <b>0.78%</b>
         </li>
         <li class="">
           <span>University of Virginia</span>
           <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:39.773502%"></i></span>
-          <b>0.767545%</b>
+          <b>0.77%</b>
         </li>
         <li class="focus">
           <span>Purdue University</span>
           <span class="axis" aria-hidden="true"><i style="left:0.000000%;width:32.650914%"></i></span>
-          <b>0.630094%</b>
+          <b>0.63%</b>
         </li></ul>
     </section>
 
@@ -454,7 +460,7 @@
     </nav>
     <div id="explore">
       <noscript>Enable JavaScript to explore Q7–Q10.</noscript>
-      <p id="loading" role="status">Loading sales from the original CSV…</p>
+      <p id="loading" role="status">Loading home sales…</p>
       <section id="q7">
         <p class="eyebrow">Q7</p>
         <h2>Which city has the lowest median price for this bedroom count?</h2>
@@ -513,7 +519,7 @@
     </section>
     <section id="methods">
       <h2>Data and Methods</h2>
-      <p><cite>College-town home sales dataset, version 1.0 (2026).</cite> University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026. Prices are in US dollars.</p>
+      <p><cite>College-town home sales dataset, version 1.0 (2026).</cite> University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026. Prices are in US dollars. Charts round percentages to two decimal places. Written answers give more precision.</p>
       <p>Each CSV row represents a sale. We keep repeated addresses and group by city and state or by the nearest university. Map dots use each city’s separate median latitude and longitude across all original sales. State outlines come from <a href="https://github.com/topojson/us-atlas">US Atlas</a> (<a href="assets/us-atlas-LICENSE.txt">license</a>).</p>
       <p>Explore, Q1, Q4–Q8 and Q10 include $10,000 through $5,000,000, including both endpoints. Q2 uses every price. Q3 compares all sales with that range. Q9 counts every dated sale regardless of price. Zero means no recorded sales that month. The first and last years may be incomplete.</p>
       <p>Sale year and month use the closing date. Missing closing dates are excluded only when a date is needed. Q5 and Q8 measure days on market as contract_date minus list_date, requiring both dates and keeping same-day contracts. Q6 divides total annual tax by total price for sales with reported tax above zero and below 10% of price. Q10 counts matches with missing distance but omits them from the distance median.</p>

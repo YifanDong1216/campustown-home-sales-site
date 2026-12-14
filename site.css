@@ -83,7 +83,7 @@ section h2 { margin-top: 0; }
 #q1 td:nth-child(2) { font-variant-numeric: tabular-nums; }
 #q1 .bar { margin-bottom: .2rem; }
 #q1 table, .campus, .pairs, .slope, .months, .distance { border-radius: .55rem; outline: 1px solid var(--line); }
-.months g { fill: var(--ink); }
+.months g[data-tip] { fill: var(--ink); }
 .months .peak { fill: var(--loss); }
 .months polyline { stroke: var(--accent); }
 .months path { stroke: var(--line); }
@@ -156,4 +156,55 @@ summary { color: var(--accent); cursor: pointer; }
 #insights td:last-child { background: var(--plot); font-weight: 600; }
 @media (max-width: 24rem) {
   #insights table { font-size: .78rem; }
+}
+
+.chart-title {
+  margin: 1.6rem 0 .75rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.chart-title + :is(ul,ol) { margin-top: 0; }
+.scale-note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem;
+  padding: .8rem .75rem 0;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.months .ticks { fill: var(--muted); font-size: 13px; }
+.months g[data-tip]:hover circle { stroke: var(--ink); stroke-width: 2; }
+.months text { font-variant-numeric: tabular-nums; }
+#chart-tip {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  max-width: min(22rem, calc(100vw - 3.5rem));
+  padding: .55rem .8rem;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: .5rem;
+  box-shadow: 0 3px 14px #0002;
+  font-size: .875rem;
+  line-height: 1.45;
+  font-weight: 600;
+}
+#q1 tbody tr:hover, #results tbody tr:hover, .campus li:hover, .pairs li:hover {
+  outline: 1px solid var(--border);
+  outline-offset: -1px;
+}
+@media(max-width: 36rem) {
+  .scale-note { font-size: .74rem; padding-inline: .45rem; }
+  .slope { grid-template-columns: 43% 14% 43%; }
+  .slope > div div { gap: .15rem; }
+  .slope b { margin: 0 .15em; }
+  .pairs li { column-gap: .35rem; }
+  .campus li { padding-inline: .5rem; }
+  .campus b, .campus small { white-space: nowrap; }
+  .campus li > span:first-child { min-width: 0; }
+  #q4 small { white-space: normal; }
 }

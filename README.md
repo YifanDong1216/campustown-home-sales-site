@@ -1,71 +1,54 @@
-# [Your site's title]
+# College-Town Home Sales
 
-## Start here (delete this section before you submit)
+[Explore the live site](https://yifandong1216.github.io/campustown-home-sales-site/)
 
-This repository is your starting point for the Home Sales case. It already holds the dataset, its description sheet, project instructions for your AI coding agent, and outlines of the README and agent log that the case asks for.
+How much do homes sell for near a university, and how quickly do they go under contract? Compare 35,442 recorded sales across 18 cities and towns near 11 U.S. campuses.
 
-1. **Turn on GitHub Pages.** In this repository, open **Settings**, then **Pages**. Under "Build and deployment," set **Source** to **GitHub Actions**. GitHub may suggest workflows to add. Skip them: this repository already has one, `.github/workflows/pages.yml`.
-2. **Publish for the first time.** Open the **Actions** tab, choose **Publish site to GitHub Pages** in the sidebar, click **Run workflow**, then click **Run workflow** again to confirm. If the tab already shows a failed run from when you created the repository, that's expected: Pages wasn't turned on yet. When the new run shows a green check, your site is at `https://your-username.github.io/your-repo-name/`. It shows a placeholder page until you replace `index.html`.
+## Try Explore
 
-    From then on, every push to the main branch publishes the site within a few minutes. If the live site doesn't show a change, open the **Actions** tab. A red X means the publish failed, and the run's log says why.
-3. **Open the repository in your AI coding agent.** Its project instructions are in `AGENTS.md`. If your agent reads its instructions from a file with a different name, check its documentation and copy `AGENTS.md` to that name. Add to the instructions as you learn what your agent needs.
-4. **Read `docs/data_description_sheet.md`** before you ask the agent for any analysis.
-5. **Build in small steps,** as the setup guide describes. Add an entry to `AGENT_LOG.md` each time you work with the agent.
-6. **Fill in every section below** before you submit.
+Choose a city on the map or select a campus area. Narrow the results by sale year, bedroom count, price, living area, or garage availability. The median sale price, sales count, charts, and sortable table update together.
 
-| Path | What it is |
-|---|---|
-| `index.html` | A placeholder page. Replace it with your site. |
-| `data/college_town_home_sales.csv` | The dataset, version 1.0: 35,442 rows. Your site reads this file. |
-| `data/college_town_home_sales.xlsx`, `.sqlite`, `.duckdb`, `.parquet` | The same data in Excel, SQLite, DuckDB and Parquet formats, with identical values |
-| `docs/data_description_sheet.md` | What every column means, and five problems in the data |
-| `AGENTS.md` | Project instructions for your AI coding agent |
-| `AGENT_LOG.md` | Your agent log |
-| `scripts/` | Scripts that make smaller data files for the site |
-| `.github/workflows/pages.yml` | Publishes the site to GitHub Pages each time you push to main. It publishes your files as they are. If you switch to a framework that needs a build step, have your agent update it. |
+To compare two cities, try selecting three bedrooms and a sale year, then choose a city on each side. Both cities use the same filters except location. **Copy link** saves the view in a shareable URL.
 
-Don't edit any of the five dataset files. Your site needs only the CSV file. The other formats make it easier to check numbers a second way, for example with a pivot table in Excel or a SQL query on the SQLite file. In SQLite and DuckDB, the table is named `home_sales`.
+## What the ten questions show
 
-## What this site is for
+| Questions | What you can learn |
+| --- | --- |
+| [Q1–Q3 · City prices](https://yifandong1216.github.io/campustown-home-sales-site/#q1) | Find the highest median sale price, compare means with medians, and see how extreme prices affect city rankings. |
+| [Q4–Q6 · Campus areas](https://yifandong1216.github.io/campustown-home-sales-site/#q4) | Compare median price changes from 2024 to 2025, time from listing to contract, and annual property taxes as a share of sale prices. |
+| [Q7–Q8 · Bedrooms and budget](https://yifandong1216.github.io/campustown-home-sales-site/#q7) | Find the lowest city median for an exact bedroom count or the shortest median time on market within a price range. Check how many sales support each result. |
+| [Q9 · Monthly sales](https://yifandong1216.github.io/campustown-home-sales-site/#q9) | Pick a city and year to see all 12 monthly sales counts and the busiest months. |
+| [Q10 · Distance to campus](https://yifandong1216.github.io/campustown-home-sales-site/#q10) | Set a campus, budget, and minimum bedroom count to see how many sales qualify and their median distance to campus. |
 
-_Replace this line with your site's question and audience, or a short description of the site._
+Explore leaves the ten questions unchanged. Q1–Q6 show fixed results, while Q7–Q10 each have their own controls.
 
-## Live site
+## Reading the results
 
-https://your-username.github.io/your-repo-name/
+Most comparisons include sales from **$10,000 through $5,000,000**, including both endpoints. Q2 uses every sale, Q3 compares both price rules, and Q9 includes every sale with a closing date. We measure days on market from listing to contract and require both dates.
 
-## Data notes
+[Insights](https://yifandong1216.github.io/campustown-home-sales-site/#insights) shows why one reported $81,510,000 sale in Athens, GA, changes the mean while leaving the median unchanged. [Data and Methods](https://yifandong1216.github.io/campustown-home-sales-site/#methods) explains the calculations and how missing values are handled.
 
-_Replace this line. Say which rows you left out and why, and how each figure on the site is defined. "Five things that will bite you" in the description sheet lists the problems to cover._
+## How I built it
 
-## Tools we used
+I used ChatGPT Codex Cloud to turn the [original CSV](data/college_town_home_sales.csv) into a website built with Python, HTML, CSS, and JavaScript. I worked in stages, reviewing browser previews and pull requests as Codex added the analyses, interactive filters, and charts. I used independent CSV and SQL checks to verify key results and browser tests to check that the charts and written answers changed together.
 
-_Replace this line with your AI coding agent or agents, and any libraries and other tools you used._
+The map uses [US Atlas state outlines](https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json) under the [ISC license](assets/us-atlas-LICENSE.txt). The site hosts [Inter](https://fontsource.org/fonts/inter) locally under the [SIL Open Font License 1.1](assets/inter/OFL.txt).
 
-## Citation
+## Rebuild and preview locally
+
+From the repository root, run these commands with Python 3. No third-party Python packages are needed.
+
+```sh
+python3 scripts/build_city_prices.py
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). The generator reads the CSV, calculates Q1–Q6, and writes `index.html` using the HTML templates in `scripts/`. Explore and Q7–Q10 use JavaScript to fetch the CSV over HTTP and calculate results in the browser.
+
+After changing the generator or templates, regenerate and commit `index.html` with the source changes. The [GitHub Pages workflow](.github/workflows/pages.yml) publishes the committed files on pushes to `main` without running the generator.
+
+## Dataset citation
 
 College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.
 
-## Who did what
-
-_For teams: replace this line with each member's name and what they did. If you worked alone, delete this section._
-
-## Rebuild the city price analysis
-
-Run `python3 scripts/build_city_prices.py` from the repository root using Python's standard library. It reads the original CSV and rewrites `index.html` with exact Q1 city/state medians for sales from $10,000 through $5,000,000 inclusive. Q2 compares means and medians using every CSV row. Q3 ranks unrounded means before and after applying the Q1 range. Commit both the script and generated page. The committed page works directly on GitHub Pages without a build step or JavaScript.
-
-Q4–Q6 group the same price range as Q1 by university. Q4 uses closing years for the change in median price. Q5 requires both listing and contract dates. Q6 sums tax and sale price over the same records with positive annual tax strictly below 10% of price.
-
-## Interactive questions
-
-The generator inserts `scripts/explore.html` below Q6. GitHub Pages serves `explore.css` and `explore.js` directly. The browser loads the original CSV once and updates only the question whose controls changed. Q7, Q8 and Q10 use the inclusive Q1 range. Q9 includes all dated sales. Q10 counts matching sales even when distance is missing and calculates its median using recorded distances only.
-
-## Explore dashboard
-
-The same generator inserts `scripts/dashboard.html` and `scripts/methods.html`. The static site serves `dashboard.js` and `dashboard.css` directly. Explore shares the CSV download with Q7–Q10, keeps its own URL parameters, and applies the Q1 price range. The two-city comparison ignores only location. Living area blanks are included at the full range. Garage blanks map to Unknown.
-
-The local state outlines in `assets/states.svg` are adapted from [US Atlas states-10m](https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json) under the included ISC license. The coordinate transform maps longitude to (longitude + 126) × 14 and latitude to (51 − latitude) × 17 in an 868 × 459 view. City coordinates are medians of the original CSV columns.
-
-## Typography and color
-
-The generator links `site.css` for shared type, spacing and light/dark colors. Inter’s Latin variable fonts (normal and italic) are hosted in `assets/inter/` with the [SIL Open Font License 1.1](assets/inter/OFL.txt). The files come from [Fontsource Inter](https://fontsource.org/fonts/inter).
+[Data description and limitations](docs/data_description_sheet.md)
